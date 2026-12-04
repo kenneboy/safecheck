@@ -97,8 +97,11 @@ try:
         "Brooklyn College": (40.6311, -73.9524), "CSI": (40.6020, -74.1500),
     }
     for name, (lat, lon) in campuses.items():
-        folium.Marker([lat, lon], tooltip=name,
-                      icon=folium.Icon(color="blue", icon="graduation-cap", prefix="fa")).add_to(m)
+        folium.CircleMarker(
+            [lat, lon], radius=9, color="white", weight=3,
+            fill=True, fill_color="#2563eb", fill_opacity=1,
+            tooltip=folium.Tooltip(f"🎓 {name}", permanent=True, direction="right"),
+        ).add_to(m)
     folium.LayerControl().add_to(m)
     m.save(os.path.join(OUT, "05_fraud_heatmap.html"))
     print("  saved outputs/05_fraud_heatmap.html (open in a browser)")

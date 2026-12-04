@@ -223,7 +223,9 @@ with tab_map:
     st.caption("Heat = NYPD fraud & identity-theft reports, Jan–Sep 2026. Use the layer button (top right) for satellite view.")
     mp = "outputs/05_fraud_heatmap.html"
     if os.path.exists(mp):
-        components.html(open(mp).read(), height=560)
+        import base64
+        b64 = base64.b64encode(open(mp, "rb").read()).decode()
+        components.iframe(f"data:text/html;base64,{b64}", height=560)
     else:
         st.info("Run `python analysis.py` to generate the map.")
 
