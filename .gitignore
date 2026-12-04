@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+.DS_Store
+model.joblib
+data/nypd_fraud.csv
+data/dcwp_complaints.csv
+data/broadband_zip.csv
+data/SMSSpamCollection

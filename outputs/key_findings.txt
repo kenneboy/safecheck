@@ -1,0 +1,5 @@
+- Brooklyn has the most fraud complaints (2,180 of 6,949).
+- Victims aged 18-24 (typical college age) make up 4.9% of fraud complaints with a known age.
+- DCWP complaints led to about $2,288,799 in refunds to consumers.
+- Correlation between a ZIP's no-internet rate and its DCWP complaint count: rho = 0.53 (strong). Raw counts are not adjusted for population - say so.
+- 17 ZIPs are in the top 25% for no internet access AND the bottom half for public Wi-Fi (see outputs/priority_zips.csv) - target outreach there.

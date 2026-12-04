@@ -1,0 +1,46 @@
+text,label,category,source
+"URGENT: Your CUNY financial aid refund of $1,850 is on hold. Verify your identity within 24 hrs at http://cuny-aid-refund.co/verify or lose your award.",scam,financial_aid,synthetic
+"CUNYfirst Notice: Your account will be deactivated today due to unusual sign-in activity. Log in here to keep access: http://cunyfirst-secure-login.net",scam,credential_phishing,synthetic
+"Hi student! We're hiring a remote personal assistant for a CUNY professor. $500/week, flexible hours. Text your personal email to apply.",scam,job_scam,synthetic
+"Congrats! You were selected for the CUNY Student Relief Grant ($2,000). Pay a $49 processing fee with Zelle to release your funds.",scam,financial_aid,synthetic
+"Your FAFSA has been flagged for review. Reply with your SSN and date of birth to avoid losing your Pell Grant.",scam,financial_aid,synthetic
+"Brightspace: You have 1 unread message from your instructor. Sign in with your CUNY password to view: http://brightspace-cuny-portal.info",scam,credential_phishing,synthetic
+"I'm moving out of my studio near campus, $900/month all utilities included. I'm out of the country so send the deposit by Cash App and I'll mail the keys.",scam,housing_scam,synthetic
+"NYC Dept of Finance: You have an unpaid parking violation. Pay now to avoid a penalty: http://nyc-citypay-ticket.com",scam,government_impersonation,synthetic
+"Your package from USPS could not be delivered due to an incomplete address. Update here within 12 hours: http://usps-redelivery-help.top",scam,delivery_scam,synthetic
+"CUNY IT Help Desk: Your mailbox is full. Click to upgrade storage and confirm your password: http://cuny-mail-upgrade.org",scam,credential_phishing,synthetic
+"Textbook buyback! Get $300 for your used books. Send a photo of your student ID and debit card to receive the deposit.",scam,job_scam,synthetic
+"Hey it's Professor Smith, I'm in a meeting and can't talk. Can you buy 4 Apple gift cards for a student event? I'll pay you back tomorrow.",scam,impersonation,synthetic
+"Con Edison: Your power will be shut off in 30 minutes due to a missed payment. Call 1-888-555-0199 and pay with a prepaid card.",scam,utility_scam,synthetic
+"Your Chase account has been locked. Confirm your card number and PIN at http://chase-verify-alert.com to restore access.",scam,bank_phishing,synthetic
+"You qualify for free government internet + a free tablet! Just enter your bank info to confirm eligibility: http://free-gov-internet.click",scam,digital_access_scam,synthetic
+"Big Apple Connect upgrade: pay a one-time $25 activation fee to keep your free internet service. Pay here: http://bigapple-connect-pay.net",scam,digital_access_scam,synthetic
+"IRS: You owe back taxes. A warrant will be issued for your arrest unless you pay today with gift cards. Call now.",scam,government_impersonation,synthetic
+"Student loan forgiveness approved! Final step: pay $199 enrollment fee to lock in your $0 balance.",scam,financial_aid,synthetic
+"Your Venmo payment of $750 is pending. If you did not authorize this, click here to cancel: http://venmo-dispute-center.co",scam,bank_phishing,synthetic
+"Work-study opening: data entry from home, start today. We'll send you a check, deposit it and send back the extra by Zelle.",scam,job_scam,synthetic
+"Scholarship alert: You won the NYC Tech Futures Scholarship. To claim, verify your CUNYfirst username and password.",scam,credential_phishing,synthetic
+"Your Wi-Fi access at the library has expired. Re-register with your email and password at http://nyc-free-wifi-login.net",scam,digital_access_scam,synthetic
+"Apple ID: Your iCloud is locked because of a suspicious purchase. Verify now: http://appleid-support-check.com",scam,credential_phishing,synthetic
+"Room for rent in Brooklyn, $650. Can't show it in person but send first month + deposit and I'll send photos and the lease.",scam,housing_scam,synthetic
+"Final notice: Your OMNY card has an outstanding balance. Pay now or your card will be disabled: http://omny-balance-pay.co",scam,government_impersonation,synthetic
+"Reminder: Spring registration opens next Monday. Check your enrollment appointment in CUNYfirst under Student Center.",legit,school_notice,synthetic
+"BMCC Library: The book you requested is ready for pickup at the circulation desk. It will be held for 5 days.",legit,school_notice,synthetic
+"Your professor posted a new announcement in Brightspace for CSC 101. Log in through the CUNY login page to view it.",legit,school_notice,synthetic
+"Financial Aid Office: Your 2026-27 FAFSA was received. No action is needed at this time. Questions? Visit the office in person.",legit,financial_aid,synthetic
+"Hey are we still meeting at the library at 3 to finish the project slides?",legit,personal,synthetic
+"Your order has shipped and will arrive Thursday. Track it in the app.",legit,delivery,synthetic
+"Reminder: Career Services resume workshop this Wednesday at 1pm in room S-115. No registration needed.",legit,school_notice,synthetic
+"Con Edison: Your bill of $64.20 is available. View it by logging in to your account in the Con Edison app.",legit,utility,synthetic
+"CUNY Alert: Campus will open at 10am today due to weather. Check the college website for updates.",legit,school_notice,synthetic
+"Mom: don't forget to pick up rice on the way home",legit,personal,synthetic
+"Your Chase statement is ready. Sign in to the Chase app to view it.",legit,bank,synthetic
+"Club meeting moved to Thursday, same room. Pizza will be there.",legit,personal,synthetic
+"Thank you for your payment of $35.00 to NYC Department of Finance. Confirmation #A12345.",legit,government,synthetic
+"Your library Wi-Fi session will end in 10 minutes. You can reconnect from the network list.",legit,digital_access,synthetic
+"Bursar Office: Your tuition payment was received. Your balance is now $0.00.",legit,school_notice,synthetic
+"Tutoring center is open until 7pm tonight for math and CS courses. Walk-ins welcome.",legit,school_notice,synthetic
+"Hey, can you send me the notes from today's networking lecture? I missed the second half.",legit,personal,synthetic
+"Your Duo Mobile code was just used to sign in to CUNY Login. If this wasn't you, contact your campus IT service desk.",legit,security_notice,synthetic
+"Big Apple Connect: Scheduled maintenance tonight 1am-4am may briefly interrupt service. No action needed.",legit,digital_access,synthetic
+"Your Venmo payment of $12.00 to Alex for lunch was completed.",legit,bank,synthetic
