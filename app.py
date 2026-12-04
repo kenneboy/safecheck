@@ -7,6 +7,7 @@ Privacy: nothing the user pastes is saved or logged.
 import os
 import re
 import html
+from urllib.parse import urlparse
 import joblib
 import streamlit as st
 import streamlit.components.v1 as components
@@ -66,8 +67,17 @@ RULES = [
     ("🎰 Too good to be true", r"\b(congrats?\w*|you (?:won|were selected|qualify)|free (?:tablet|laptop|money)|\$\d{3,}/week)\b"),
     ("🏛️ Claims to be a school or agency", r"\b(cuny|cunyfirst|brightspace|fafsa|irs|dept of finance|citypay|con ?edison|usps|omny|big apple connect)\b"),
 ]
+IMPERSONATION = RULES[-1][0]
 LINK = re.compile(r"(https?://[^\s]+|www\.[^\s]+|\b[\w-]+\.(?:com|net|org|co|info|top|click|xyz|io)\b[^\s]*)", re.I)
 TRUSTED = ("cuny.edu", "nyc.gov", "ny.gov", "studentaid.gov", "irs.gov")
+
+
+def is_trusted(link: str) -> bool:
+    """True only if the link's real host IS a trusted domain (or a subdomain of it).
+    'cuny.edu.verify-login.com' and 'nyc.gov-pay.click' are NOT trusted."""
+    url = link if "://" in link else "http://" + link
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in TRUSTED)
 
 
 def analyze(msg: str):
@@ -78,13 +88,20 @@ def analyze(msg: str):
             flags.append(name)
             spans += [(m.start(), m.end()) for m in hits]
     for m in LINK.finditer(msg):
-        if not any(t in m.group(0).lower() for t in TRUSTED):
+        if not is_trusted(m.group(0)):
             flags.append(f"🔗 Link to an unofficial site: {m.group(0)}")
             spans.append((m.start(), m.end()))
-    # Mentioning CUNY alone is normal - only counts alongside another flag
-    if flags == ["🏛️ Claims to be a school or agency"]:
+    # Mentioning CUNY alone is normal - only show it alongside another flag
+    if flags == [IMPERSONATION]:
         flags, spans = [], []
     return flags, spans
+
+
+def rule_score(flags):
+    """Each danger sign adds 1/3. Naming CUNY/an agency is shown but NOT counted:
+    real CUNY notices mention CUNY too."""
+    danger = [f for f in flags if f != IMPERSONATION]
+    return min(len(danger) / 3, 1.0)
 
 
 def highlight(msg: str, spans):
@@ -153,8 +170,8 @@ with tab_check:
     if go and msg.strip():
         flags, spans = analyze(msg)
         prob = float(model.predict_proba([msg])[0][1]) if model else None
-        rule_score = min(len(flags) / 3, 1.0)
-        score = max(prob, rule_score) if prob is not None else rule_score
+        rs = rule_score(flags)
+        score = max(prob, rs) if prob is not None else rs
 
         if score >= 0.7:
             cls, title, sub = "v-high", "🚨 High risk: this looks like a scam", "Don't click, don't reply, don't pay."

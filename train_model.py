@@ -31,8 +31,15 @@ cuny = pd.read_csv(os.path.join(DATA, "cuny_scam_examples.csv"))
 cuny["label"] = (cuny["label"] == "scam").astype(int)
 cuny["source"] = "cuny"
 
-# Upweight CUNY examples (they're few but closest to what students will paste)
-df = pd.concat([uci[["text", "label", "source"]]] + [cuny[["text", "label", "source"]]] * 5, ignore_index=True)
+base = pd.concat([uci[["text", "label", "source"]], cuny[["text", "label", "source"]]], ignore_index=True)
+
+
+def upweight(d):
+    """Repeat CUNY examples 5x (they're few but closest to what students will paste)."""
+    return pd.concat([d] + [d[d.source == "cuny"]] * 4, ignore_index=True)
+
+
+df = upweight(base)
 print(f"training rows: {len(df):,}  (scam share {df.label.mean():.1%})")
 
 
@@ -47,8 +54,11 @@ def make_model():
 
 
 # --- Evaluation 1: held-out test set on everything ---
-X_tr, X_te, y_tr, y_te = train_test_split(df.text, df.label, test_size=0.2, stratify=df.label, random_state=42)
-model = make_model().fit(X_tr, y_tr)
+# Split first, then upweight only the training part -> no copies of test messages in training
+tr, te = train_test_split(base, test_size=0.2, stratify=base.label, random_state=42)
+tr = upweight(tr)
+model = make_model().fit(tr.text, tr.label)
+X_te, y_te = te.text, te.label
 pred = model.predict(X_te)
 report = ["=== Held-out test set (UCI + CUNY) ===",
           classification_report(y_te, pred, target_names=["legit", "scam"], digits=3),

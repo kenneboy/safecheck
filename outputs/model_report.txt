@@ -1,16 +1,16 @@
 === Held-out test set (UCI + CUNY) ===
               precision    recall  f1-score   support
 
-       legit      0.994     0.997     0.995       986
-        scam      0.982     0.966     0.974       174
+       legit      0.991     0.997     0.994       970
+        scam      0.980     0.942     0.960       154
 
-    accuracy                          0.992      1160
-   macro avg      0.988     0.981     0.985      1160
-weighted avg      0.992     0.992     0.992      1160
+    accuracy                          0.989      1124
+   macro avg      0.985     0.969     0.977      1124
+weighted avg      0.989     0.989     0.989      1124
 
 Confusion matrix [[legit->legit, legit->scam], [scam->legit, scam->scam]]:
-[[983   3]
- [  6 168]]
+[[967   3]
+ [  9 145]]
 
 === CUNY-style messages only (5-fold cross-validation) ===
               precision    recall  f1-score   support

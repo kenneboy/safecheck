@@ -35,8 +35,10 @@ print(f"rows: {len(nypd):,}   report dates: {nypd.rpt_dt.min().date()} to {nypd.
 
 # Monthly trend (by report date - more reliable than occurrence date)
 monthly = nypd.set_index("rpt_dt").resample("MS").size()
-# drop the current, partial month so the line doesn't fake a drop
-monthly = monthly.iloc[:-1] if len(monthly) > 1 else monthly
+# drop the last month only if it's incomplete, so the line doesn't fake a drop
+last_day = nypd.rpt_dt.max()
+if len(monthly) > 1 and last_day < (last_day + pd.offsets.MonthEnd(0)).normalize():
+    monthly = monthly.iloc[:-1]
 fig, ax = plt.subplots(figsize=(10, 4))
 monthly.plot(ax=ax, color="#2b6cb0")
 ax.set_title("NYPD fraud & identity-theft complaints per month")
@@ -81,14 +83,16 @@ try:
     pts = pts[(pts.latitude.between(40.4, 41.0)) & (pts.longitude.between(-74.3, -73.6))]
     if len(pts) > 30000:
         pts = pts.sample(30000, random_state=1)
+
     m = folium.Map(location=[40.71, -73.95], zoom_start=11, tiles=None)
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri, HERE, Garmin, OpenStreetMap contributors", name="Gray map").add_to(m)
+        attr="Esri", name="Gray map").add_to(m)
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri, Maxar, Earthstar Geographics", name="Satellite").add_to(m)
+        attr="Esri, Maxar", name="Satellite").add_to(m)
     HeatMap(pts.values.tolist(), radius=8, blur=10, name="Fraud complaints").add_to(m)
+
     campuses = {
         "BMCC": (40.7187, -74.0119), "Baruch": (40.7402, -73.9834),
         "John Jay": (40.7705, -73.9887), "City Tech": (40.6955, -73.9874),
@@ -102,6 +106,7 @@ try:
             fill=True, fill_color="#2563eb", fill_opacity=1,
             tooltip=folium.Tooltip(f"🎓 {name}", permanent=True, direction="right"),
         ).add_to(m)
+
     folium.LayerControl().add_to(m)
     m.save(os.path.join(OUT, "05_fraud_heatmap.html"))
     print("  saved outputs/05_fraud_heatmap.html (open in a browser)")
@@ -176,7 +181,7 @@ ax.set_ylabel("DCWP complaints in ZIP")
 ax.set_title(f"Complaints vs. no-internet rate by ZIP (Spearman rho = {rho:.2f})")
 save(fig, "09_complaints_vs_no_internet.png")
 findings.append(f"Correlation between a ZIP's no-internet rate and its DCWP complaint count: rho = {rho:.2f} "
-                f"({'weak' if abs(rho) < 0.3 else 'moderate' if abs(rho) < 0.5 else 'strong'}). "
+                f"({'weak' if abs(rho) < 0.3 else 'moderate' if abs(rho) < 0.6 else 'strong'}). "
                 "Raw counts are not adjusted for population - say so.")
 
 # Priority ZIPs: high no-internet share AND few public Wi-Fi points
