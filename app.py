@@ -17,8 +17,8 @@ st.set_page_config(page_title="SafeCheck CUNY", page_icon="🛡️", layout="wid
 STATS = [
     ("6,949", "NYC fraud & ID-theft reports", "NYPD, Jan–Sep 2026"),
     ("$2.29M", "refunded to New Yorkers", "after DCWP complaints"),
-    ("ρ = 0.53", "less internet ↔ more complaints", "by ZIP code"),
-    ("17", "priority ZIP codes", "high need, low public Wi-Fi"),
+    ("8 in 10", "CUNY-style scams caught", "by our AI model"),
+    ("17", "NYC ZIP codes need help most", "low internet + little free Wi-Fi"),
 ]
 
 # ---------- Styling ----------
