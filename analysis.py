@@ -74,7 +74,6 @@ if "vic_age_group" in nypd.columns:
     findings.append(f"Victims aged 18-24 (typical college age) make up {share:.1f}% of fraud complaints with a known age.")
 
 # Heat map
-# Heat map
 try:
     import folium
     from folium.plugins import HeatMap
