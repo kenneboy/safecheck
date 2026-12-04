@@ -74,6 +74,7 @@ if "vic_age_group" in nypd.columns:
     findings.append(f"Victims aged 18-24 (typical college age) make up {share:.1f}% of fraud complaints with a known age.")
 
 # Heat map
+# Heat map
 try:
     import folium
     from folium.plugins import HeatMap
@@ -81,9 +82,14 @@ try:
     pts = pts[(pts.latitude.between(40.4, 41.0)) & (pts.longitude.between(-74.3, -73.6))]
     if len(pts) > 30000:
         pts = pts.sample(30000, random_state=1)
-    m = folium.Map(location=[40.71, -73.95], zoom_start=11)
-    HeatMap(pts.values.tolist(), radius=8, blur=10).add_to(m)
-    # A few CUNY campuses for context - add yours
+    m = folium.Map(location=[40.71, -73.95], zoom_start=11, tiles=None)
+    folium.TileLayer(
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        attr="Esri, HERE, Garmin, OpenStreetMap contributors", name="Gray map").add_to(m)
+    folium.TileLayer(
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        attr="Esri, Maxar, Earthstar Geographics", name="Satellite").add_to(m)
+    HeatMap(pts.values.tolist(), radius=8, blur=10, name="Fraud complaints").add_to(m)
     campuses = {
         "BMCC": (40.7187, -74.0119), "Baruch": (40.7402, -73.9834),
         "John Jay": (40.7705, -73.9887), "City Tech": (40.6955, -73.9874),
@@ -92,7 +98,9 @@ try:
         "Brooklyn College": (40.6311, -73.9524), "CSI": (40.6020, -74.1500),
     }
     for name, (lat, lon) in campuses.items():
-        folium.Marker([lat, lon], tooltip=name, icon=folium.Icon(color="blue", icon="graduation-cap", prefix="fa")).add_to(m)
+        folium.Marker([lat, lon], tooltip=name,
+                      icon=folium.Icon(color="blue", icon="graduation-cap", prefix="fa")).add_to(m)
+    folium.LayerControl().add_to(m)
     m.save(os.path.join(OUT, "05_fraud_heatmap.html"))
     print("  saved outputs/05_fraud_heatmap.html (open in a browser)")
 except ImportError:
