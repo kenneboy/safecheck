@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeCheck CUNY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F2F5FA;--surface:#fff;--ink:#14213D;--mute:#5B6980;--line:#DCE3EE;--navy:#0033A0;--blue:#0033A0;--gold:#8DB6F2;--low:#167A55;--mod:#A16207;--high:#B42318;--crit:#881337;--hl:#FFF4D6;--hl2:#E6EEFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B172B;--surface:#122039;--ink:#E8EEF8;--mute:#9AA8BE;--line:#26385A;--blue:#7BA2FF;--low:#4CC38A;--mod:#E9B949;--high:#FF8A80;--crit:#FF8FB1;--hl:#4A3B12;--hl2:#1C3466;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B172B;--surface:#122039;--ink:#E8EEF8;--mute:#9AA8BE;--line:#26385A;--blue:#7BA2FF;--low:#4CC38A;--mod:#E9B949;--high:#FF8A80;--crit:#FF8FB1;--hl:#4A3B12;--hl2:#1C3466;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.mono,code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);border-bottom:3px solid var(--blue);z-index:5}
+.bar{max-width:1040px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin-right:auto;color:var(--ink)}.logo span{color:var(--blue);letter-spacing:.03em}.logo svg{width:28px;height:28px;flex:none;color:var(--blue)}.logo svg path+path{stroke:var(--surface)}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:500;padding:8px 10px;margin-bottom:-2px;cursor:pointer}nav button:hover{color:var(--ink)}
+nav button[aria-current="page"]{color:var(--blue);border-bottom-color:var(--blue)}
+main{max-width:1040px;margin:auto;padding:32px 20px 64px}
+h1{font:700 clamp(1.9rem,4.2vw,2.7rem)/1.12 "Source Serif 4",Georgia,serif;margin:0 0 12px;letter-spacing:-.01em;color:var(--ink)}
+h2{font:600 1.25rem/1.25 "Source Serif 4",Georgia,serif;margin:0 0 10px}h3{font-size:1rem;margin:0 0 6px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 24px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:0 0 6px;font-size:.92rem}
+textarea,input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:150px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.85rem;margin-top:6px;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:10px 18px;cursor:pointer;border:1px solid var(--blue);background:var(--blue);color:#fff}
+.btn.ghost{background:none;color:var(--blue)}[data-theme="dark"] .btn:not(.ghost){color:#0B172B}
+.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.chips button{font:inherit;font-size:.88rem;border:1px dashed var(--line);background:none;color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.risk{border-left:6px solid var(--c);padding:4px 0 4px 16px;margin-bottom:6px}.risk h2{font-size:1.5rem;color:var(--c);margin:0}.risk p{margin:4px 0 0;color:var(--ink)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.82rem;color:var(--mute);margin:2px 4px 2px 0}
+.dna{white-space:pre-wrap;word-break:break-word;font-size:1.02rem;line-height:1.9;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+.dna button{font:inherit;color:inherit;background:var(--hl);border:0;border-bottom:2px solid var(--mod);padding:1px 2px;border-radius:3px;cursor:pointer;white-space:pre-wrap;text-align:left}
+.dna button.u{background:var(--hl2);border-bottom:2px dashed var(--blue)}.dna button[aria-pressed="true"]{outline:3px solid var(--blue);outline-offset:1px}
+.split{display:grid;grid-template-columns:3fr 2fr;gap:16px}@media(max-width:800px){.split{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--surface)}.card .k{font-size:.82rem;color:var(--mute)}
+.ev{border-top:1px solid var(--line);padding:10px 0}.ev:first-of-type{border-top:0}.ev b{font-weight:600}
+.kind{font-size:.8rem;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--mute)}
+ul.clean{margin:6px 0 0;padding-left:20px}.ok{color:var(--low)}details{margin-top:8px}summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.chk input{margin-top:5px;width:18px;height:18px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.prog div{height:100%;background:var(--blue);transition:width .25s}
+.panel{border-radius:6px;box-shadow:0 1px 2px rgba(10,42,94,.07)}.btn{border-radius:6px;letter-spacing:.01em}.btn:not(.ghost):hover{filter:brightness(1.08)}.chips button:hover{border-style:solid;border-color:var(--blue)}
+.hero{background:var(--navy);color:#fff;border-radius:6px;padding:36px 32px 30px;margin-bottom:20px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;bottom:0;width:340px;height:120px;opacity:.12;background:linear-gradient(#fff,#fff) 20px 60px/28px 60px no-repeat,linear-gradient(#fff,#fff) 60px 30px/34px 90px no-repeat,linear-gradient(#fff,#fff) 106px 48px/26px 72px no-repeat,linear-gradient(#fff,#fff) 146px 12px/40px 108px no-repeat,linear-gradient(#fff,#fff) 198px 40px/30px 80px no-repeat,linear-gradient(#fff,#fff) 240px 22px/36px 98px no-repeat;pointer-events:none}
+.hero h1{color:#fff;max-width:18ch}.hero .lede{color:#C9D6F2;margin-bottom:18px}.hero .topics{display:flex;gap:8px;flex-wrap:wrap}.hero .topics span{border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:3px 10px;font-size:.85rem;color:#E4ECFB}
+@media(max-width:640px){.hero{padding:26px 20px 22px}.hero::after{display:none}}
+footer{max-width:1040px;margin:0 auto;padding:0 20px calc(40px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:.85rem}footer b{color:var(--ink)}
+@media print{header,footer,.hero,#t-check>.panel{display:none!important}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}.dna button{background:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.err{color:var(--high);font-weight:600}.hide{display:none}
+</style></head><body>
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#0A2A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div>SafeCheck <span>CUNY</span></div></div>
+<nav aria-label="Primary"><button data-t="check" aria-current="page">Check a message</button><button data-t="learn">Spot the scam</button><button data-t="jobs">Job check</button><button data-t="work">Real jobs</button><button data-t="recovery">Recovery</button><button data-t="alerts">Scam alerts</button><button data-t="about">About</button></nav><select id="lang" aria-label="Language" style="width:auto;padding:6px 8px"></select></div></header>
+<main>
+<section id="t-check">
+<div class="hero"><h1>Protecting students. Not just inboxes.</h1>
+<p class="lede">Paste a suspicious message and see exactly which phrases and links raise concern, how to verify the claim yourself, and what to do next. Nothing you paste is stored or sent anywhere. The analysis runs in this page.</p><div class="topics" aria-label="Common student scams"><span>Financial aid</span><span>Tuition</span><span>Campus jobs</span><span>Student housing</span><span>Account alerts</span></div></div>
+<div class="panel">
+<p style="margin:0 0 8px;color:var(--mute);font-size:.9rem">Educational samples (clearly synthetic):</p>
+<div class="chips" id="samples"></div>
+<label for="msg">Message</label><textarea id="msg" maxlength="20000" aria-describedby="cnt"></textarea>
+<div class="meta"><span id="cnt">0 / 20,000 characters</span><span>Links are never opened or visited.</span></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:12px 0 0"><input type="checkbox" id="call" style="width:18px;height:18px"> This was a phone call or voicemail (type what the caller said)</label>
+<div class="row"><div><label for="snd">Sender (optional)</label><input type="text" id="snd" maxlength="320" placeholder="name or email address"></div>
+<div><label for="url">URL only (optional)</label><input type="text" id="url" maxlength="2048" placeholder="paste a link to check"></div></div>
+<div class="actions"><button class="btn" id="go">Analyze</button><span id="msgErr" class="err" role="alert"></span></div>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section id="t-recovery" class="hide">
+<h1>Already clicked or shared information?</h1>
+<p class="lede">Stay calm. Most of the damage from a scam can be limited if you act quickly. Pick everything that applies. We never ask for your password, codes, or account numbers.</p>
+<div class="panel"><fieldset style="border:0;padding:0;margin:0" id="rec-opts"><legend style="font-weight:600;margin-bottom:6px">What happened?</legend></fieldset></div>
+<div id="rec-out"></div>
+</section>
+
+<section id="t-jobs" class="hide">
+<h1>Job offer check</h1>
+<p class="lede">Got a job offer, a recruiter message, or a posting? Check it here before you reply, apply, or deposit anything. Nothing you paste is stored.</p>
+<div id="jobs-ui"></div>
+</section>
+<section id="t-work" class="hide">
+<h1>Real jobs for CUNY students</h1>
+<p class="lede">Official programs that hire and pay students, with a link to the source for each. Start here, and check any other offer with Job check first.</p>
+<div id="work-ui"></div>
+</section>
+<section id="t-learn" class="hide">
+<h1>Spot the scam</h1>
+<p class="lede">Six short scenarios, some real-looking scams and some legitimate notices. Judge each one, pick your next step, then see the answer and how the SafeCheck engine reads it. Progress stays in this page only. You’ll do a 3-question check before and after.</p>
+<div id="sim"></div>
+</section>
+<section id="t-alerts" class="hide">
+<h1>Scam alerts</h1>
+<div class="panel"><h2>Verified alerts</h2><p style="margin:0">No verified alerts are published yet. Alerts will appear here only when they come from an authoritative source with a verification date. Community reports and educational examples will never be shown as verified.</p></div>
+<div class="panel"><h2>Campus Threat Radar</h2><p style="margin:0">Not enough verified reporting data to identify campus threat trends. Reporting needs explicit consent, redaction review, and moderation, none of which exist in this prototype.</p></div>
+</section>
+
+<section id="t-about" class="hide">
+<h1>How SafeCheck works</h1>
+<p class="lede">SafeCheck is an independent student project. It is not endorsed by or affiliated with CUNY.</p>
+<div id="equity"></div><!-- EQUITY_DATA: NYC findings from outputs/, embedded by data_build/build_equity.py -->
+<div class="panel"><h2>What runs in this page</h2>
+<table><tr><th>Module</th><th>Status here</th></tr>
+<tr><td>Text indicators and social-engineering rules</td><td>Running</td></tr><tr><td>URL analysis (domain boundaries, lookalikes, shorteners, IP hosts, userinfo, punycode)</td><td>Running</td></tr>
+<tr><td>Sender analysis</td><td>Running (no SPF, DKIM or DMARC checking; those need the raw email headers)</td></tr>
+<tr><td>Trained model (compact web version)</td><td>Running</td></tr>
+<tr><td>Threat-intelligence lookups</td><td>Not configured</td></tr></table></div>
+<div class="panel"><h2>The trained model</h2>
+<p>This page runs a compact version of SafeCheck’s trained model: a linear classifier over word and character patterns, trained on about 5,000 real text messages (UCI SMS Spam Collection) plus the team’s 166 written examples of student scams and normal school messages. Duplicates were removed and similar messages were kept on the same side of the split, so test messages were never seen in training.</p>
+<table><tr><th>Evaluation (held-out test set)</th><th>Result</th></tr>
+<tr><td>All test messages: 1,070 (151 spam or scam)</td><td>Caught 136 of 151 (recall 0.901); 5 false alarms on 919 normal messages; precision 0.965</td></tr>
+<tr><td>Student-scam examples in the test set: 31</td><td>Caught 18 of 20 scams; 2 false alarms on 11 normal messages. Too few to estimate real-world accuracy.</td></tr>
+<tr><td>Original <code>train_model.py</code>, first run (random split, no de-duplication)</td><td>Accuracy 0.989, recall 0.942, but 12% of its test messages also appeared in training, so that number is inflated.</td></tr></table>
+<p class="meta" style="display:block">Known limits: the student examples were written by the team, not collected from real students. Most training data is general SMS spam from years ago, so new scam styles can slip through, which is why the rules run alongside it. The score is not a probability, and the model on its own can only raise a result to moderate risk.</p></div>
+<div class="panel"><h2>How risk is decided</h2><p style="margin:0">Policy <span class="mono">concept-0.2</span>. Each distinct kind of warning sign counts once, so one phrase can’t be counted twice. A matching official domain never lowers risk, and missing information never counts as safe. “Low risk” means no strong warning signs were found, not that a message is genuine.</p></div>
+<div class="panel"><h2>Languages</h2><p>The Graduate Center’s Institute for Language Education in Transcultural Context reports <a href="https://iletc.commons.gc.cuny.edu/?p=3402" target="_blank" rel="noopener noreferrer">language programs at 17 CUNY campuses teaching about 23 distinct languages</a>. That counts languages taught in courses. It is not the same as the languages students speak at home, and it doesn’t rank which are most common. We haven’t found a source for a ranking, so we don’t claim one.</p><p style="margin:0">The language menu at the top lists Spanish, French, Arabic, Chinese, Italian, Portuguese, and Russian. Spanish is a draft translation of the main screens. The others are not available yet because each needs a native-speaker review before students rely on it for safety advice.</p></div>
+<div class="panel"><h2>Privacy</h2><p style="margin:0">This page makes no network requests with your text. It stores nothing. The only external requests are Google Fonts and the official links you choose to open.</p></div>
+</section>
+</main>
+<footer><b>SafeCheck CUNY</b> is an independent student project and is not affiliated with or endorsed by CUNY. It is an advisory tool and can be wrong. When in doubt, check with your college’s office directly.</footer>
+<!-- WEB_MODEL: trained model data (~250 KB of numbers), embedded by data_build/build_model.py -->
+<!-- RULES_EXTRA: contents of backend/rules_extra.json, embedded by data_build/build_rules.py -->
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+function el(t,o={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(o)){if(a==="class")e.className=v;else if(a==="text")e.textContent=v;else if(typeof v==="function")e[a]=v;else e.setAttribute(a,v)}k.flat().forEach(c=>e.append(c));return e}
+// ---------- navigation
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","page");["check","learn","jobs","work","recovery","alerts","about"].forEach(t=>$("#t-"+t).classList.toggle("hide",t!==b.dataset.t));scrollTo(0,0)});
+function goTab(t){document.querySelector(`nav button[data-t="${t}"]`).click()}
+// ---------- knowledge (editable data, not hardcoded in the logic)
+const OFFICIAL=["cuny.edu","studentaid.gov","nyc.gov","ny.gov","irs.gov","ssa.gov","usps.com","ups.com","fedex.com","dhl.com","e-zpassny.com","apple.com","icloud.com","netflix.com","amazon.com","paypal.com","venmo.com","zellepay.com","cash.app","chase.com","wellsfargo.com","bankofamerica.com","citi.com","microsoft.com","office.com","live.com","google.com","instagram.com","facebook.com","spotify.com","coinbase.com","verizon.com","uber.com"];
+const INST=/\b(cuny|cunyfirst|fafsa|pell|brightspace|bursar|financial aid|student aid)\b/i;
+const INSTHOST=/cuny|fafsa|studentaid|brightspace|bursar|nyc[.-]?gov/i;
+const BRANDS_PREFIX=["cuny","fafsa","studentaid","brightspace","bursar","nycgov","nycfinance","usps","fedex","ezpass","zpass","apple","icloud","netflix","amazon","paypal","venmo","zelle","cashapp","chase","wellsfargo","bankofamerica","microsoft","office365","outlook","google","instagram","facebook","spotify","coinbase","verizon","tolls","toll"];
+const BRANDS_EXACT=new Set(["ups","dhl","boa","irs","ssa","dmv","citi","nyc","gov","meta"]);
+const BRAND_TEXT=/\b(usps|ups|fedex|dhl|e-?zpass|toll|apple|icloud|netflix|amazon|paypal|venmo|zelle|cash app|chase|wells fargo|bank of america|citi|irs|dmv|social security|microsoft|office 365|google|instagram|facebook|spotify|coinbase|verizon|nyc finance|bank)\b/i;
+function brandInHost(h){if(INSTHOST.test(h))return true;const L=h.toLowerCase().split(/[.-]/).slice(0,-1);return L.some(l=>BRANDS_EXACT.has(l)||BRANDS_PREFIX.some(b=>l.startsWith(b)))}
+
+const SHORT=["bit.ly","tinyurl.com","t.co","goo.gl","is.gd","ow.ly","cutt.ly","rb.gy","shorturl.at"];
+const TLD="com|net|org|co|info|top|click|xyz|io|site|support|online|live|link|me|ly|app|biz|us|help|club|shop|icu|cc|ru|cn|tk|edu|gov";
+const FREEMAIL=["gmail.com","yahoo.com","outlook.com","hotmail.com","icloud.com","aol.com","proton.me"];
+const RULES=[
+ {cat:"urgency",w:.5,label:"Time pressure",re:/\b(within \d+ ?(?:hours?|hrs|minutes?)|immediately|act now|final notice|expires? (?:today|soon|tonight))\b/gi,why:"Scammers rush you so you act before verifying. Real offices also set deadlines, so this alone is weak evidence.",fix:"Take a breath and verify through an official channel before acting."},
+ {cat:"threat",w:2,label:"Threat of loss or penalty",re:/\b(suspend\w*|deactivat\w*|account (?:is |will be )?(?:locked|closed|terminated)|funds will be (?:canceled|cancelled|forfeited)|arrest|warrant|will be shut off|lose your (?:aid|funds|account|access))\b/gi,why:"Fear is used to override careful thinking, for example threatening aid, access, or legal trouble.",fix:"Check your account status by typing the official site address yourself."},
+ {cat:"credential",w:2,label:"Asks you to verify or log in",re:/\b(verify your (?:account|identity|information)|confirm your (?:password|account|identity)|(?:re-?)?enter your (?:password|email)|log ?in (?:here|now|below)|update your (?:account|payment)(?: details| information)?)\b/gi,why:"Messages that send you to a page to “verify” are a common way to steal logins.",fix:"Never sign in from a link in a message. Go to the official site directly."},
+ {cat:"codes",w:3,label:"Asks for a code or password",re:/\b(?:send|share|reply with|give|read)\b[^.\n]{0,30}\b(?:code|password|passcode|pin)\b/gi,why:"Nobody legitimate asks you to hand over a verification code or password. Codes let attackers into your accounts.",fix:"Never share codes. If you already did, use Recovery."},
+ {cat:"sensitive",w:3,label:"Asks for sensitive personal information",re:/\b(ssn|social security(?: number)?|card number|bank account|routing number|date of birth|mother.s maiden name)\b/gi,why:"Requests for identity or banking details by message are a classic identity-theft step.",fix:"Do not reply with personal details. Contact the office using a number from its official site."},
+ {cat:"p2p",w:.5,label:"Peer-to-peer payment app mentioned",re:/\b(?:zelle|cash ?app|venmo)\b/gi,why:"Payment apps are normal between friends but hard to reverse, so scammers prefer them. Weak on its own.",fix:"Only send money to people you know and have verified."},
+ {cat:"payment",w:3,label:"Unusual payment request",re:/\b(?:gift ?cards?|wire transfer|bitcoin|crypto(?:currency)?|prepaid card)\b|\b(?:pay|send|submit|owe)\b[^.]{0,30}\b(?:processing|activation|enrollment|application|release|compliance|correction|background check) fee\b|\b(?:processing|activation|enrollment|application|release|compliance|correction) fee (?:is )?required\b/gi,why:"Gift cards, peer-to-peer apps, crypto, and upfront fees are hard to reverse and common in scams.",fix:"Do not pay. Real aid and jobs do not charge fees or ask for gift cards."},
+ {cat:"overpay",w:3,label:"Check-overpayment pattern",re:/\b(?:deposit (?:the|this|our) check|send back the (?:extra|difference|balance)|cashier.?s check|(?:refund|return) the (?:extra|difference|balance)|(?:mailed|sent|send|mail) you (?:a|the) (?:cashier.?s )?check|(?:receive|get) a (?:cashier.?s )?check|deposit it[^.]{0,60}(?:keep|send|zelle|wire|cash ?app))\b/gi,why:"Fake checks that “overpay” you, then ask for money back, bounce days later and leave you owing the bank.",fix:"Do not deposit and send money back. Verify the employer independently."},
+ {cat:"incentive",w:1,label:"Unexpected reward or easy money",re:/\b(?:congrats?\w*|you(?:.ve| have)? (?:won|been selected|qualify)|free (?:laptop|tablet|money)|refund (?:is )?(?:ready|waiting|on hold))\b|\$\d[\d,]*\s*(?:\/|per|a)\s*week\b/gi,why:"Unexpected money or high pay for easy work is a frequent lure.",fix:"Check your real account or the official office directly for any refund or grant."},
+ {cat:"secrecy",w:2,label:"Asks for secrecy",re:/\b(don.?t tell|do not tell|keep this (?:confidential|private|between us)|tell no one)\b/gi,why:"Isolating you from people who could spot the scam is a manipulation tactic.",fix:"Talk to a friend, advisor, or your campus IT desk."}];
+RULES.push({call:1,cat:'stayline',w:2,label:'Pressure to stay on the line',re:/\b(stay on the line|don.?t hang up|do not hang up|do not disconnect)\b/gi,why:'Keeping you on the phone stops you from checking with anyone else.',fix:'Hang up. Call the office back using a number from its official site.'},
+{call:1,cat:'remote',w:3,label:'Asks for remote access or an app install',re:/\b(anydesk|teamviewer|remote access|(?:install|download) (?:an? |the )?(?:app|software|program))\b/gi,why:'Remote-access tools give a caller full control of your device and accounts.',fix:'Never install software for a caller. Hang up and contact IT through the official site.'},
+{call:1,cat:'agency',w:2,label:'Claims to be a government agency or bank',re:/\b(this is (?:the )?(?:irs|social security|immigration|police|fbi|your bank|fraud department)|your social security number (?:has been|is) (?:suspended|compromised)|arrest warrant)\b/gi,why:'Agencies rarely threaten arrest or suspension by phone. Impersonation is common.',fix:'Hang up and call the agency using a number you look up yourself.'},
+{call:1,cat:'transfer',w:3,label:'Asks you to move money to a “safe” account',re:/\b(transfer (?:your )?(?:money|funds)|move your money|safe account|secure account)\b/gi,why:'Real banks never ask you to move money to protect it. That is how scammers receive it.',fix:'Hang up and call your bank from the number on your card.'});
+(function(){try{const n=document.getElementById("rules-extra");if(!n)return;JSON.parse(n.textContent).forEach(r=>RULES.push({cat:r.cat,w:r.w,label:r.label,why:r.why,fix:r.fix,re:new RegExp(r.re,"gi")}))}catch(e){console.error("shared rules failed to load",e)}})();
+const CONTEXT=/\b(cunyfirst|cuny|fafsa|pell grants?|tap award|financial aid|tuition|scholarship|bursar|brightspace|registration)\b/gi;
+// ---------- URL analysis
+function registrable(h){const p=h.split(".");const sl=["co","com","org","net","ac","gov","edu"];return p.length>=3&&p[p.length-1].length===2&&sl.includes(p[p.length-2])?p.slice(-3).join("."):p.slice(-2).join(".")}
+function official(h){return OFFICIAL.some(d=>h===d||h.endsWith("."+d))}
+function analyzeURL(raw,claims){const out=[];let u;try{u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:"http://"+raw)}catch{return[{cat:"url-parse",w:0,kind:"context",label:"Link could not be parsed",why:"The text looks like a link but is malformed.",fix:"Do not open it.",limit:"Parsing failed."}]}
+ const h=u.hostname.toLowerCase().replace(/\.$/,""),reg=registrable(h);
+ if(u.username||u.password)out.push({cat:"url-userinfo",w:3,kind:"url",label:"Link hides its real destination",why:"Text before an “@” in a link can disguise the true site. The real host is "+h+".",fix:"Do not open it."});
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h)||/^\[/.test(u.host))out.push({cat:"url-ip",w:2,kind:"url",label:"Link points to a raw IP address",why:"Legitimate offices almost always use named websites.",fix:"Do not open it."});
+ if(h.split(".").some(l=>l.startsWith("xn--")))out.push({cat:"url-idn",w:2,kind:"url",label:"Internationalized (look-alike character) domain",why:"Domains using non-English characters can imitate familiar names.",fix:"Type the official address yourself."});
+ if(SHORT.includes(reg))out.push({cat:"url-short",w:1,kind:"url",label:"Shortened link hides the destination",why:"You can’t see where it leads without opening it.",fix:"Ask for the full address or go to the official site."});
+ if(official(h))out.push({cat:"url-official",w:0,kind:"context",label:"Domain matches a known official domain ("+reg+")",why:"This only means the link’s host is on the list. It does not prove the message itself is genuine.",fix:"Still verify through a channel you opened yourself.",limit:"Domain match is not sender authentication."});
+ else if(brandInHost(h))out.push({cat:"url-lookalike",w:3,kind:"url",label:"Looks like a school, agency, or company but isn’t its official domain",why:"The real domain is “"+reg+"”, which is not on the official list. Putting a name like cuny, usps, or apple in a domain proves nothing.",fix:"Do not open it. Use the official site."});
+ else if(!out.length||!SHORT.includes(reg))out.push({cat:"url-unverified",w:claims?2:0,kind:"url",label:claims?"Message names an institution but links to “"+reg+"”":"Unverified domain “"+reg+"”",why:claims?"The message talks about a school or agency, yet the link goes elsewhere.":"Unfamiliar is not the same as malicious, but it is unverified.",fix:"Verify before trusting.",limit:"No reputation lookup is configured."});
+ return out}
+// ---------- core engine
+const NEGATABLE=new Set(["codes","payment","sensitive","credential","transfer","remote","p2p","sensitive2","linkaction","upfront","moneyask","prizefee","callback","feeamount","credential2"]);
+function negated(t,i){const ss=Math.max(t.lastIndexOf(".",i-1),t.lastIndexOf("!",i-1),t.lastIndexOf("?",i-1))+1;const w=t.slice(Math.max(ss,i-60),i).split(/\b(?:but|however|instead)\b/i).pop();return /\b(?:do not|don.t|never|will not|won.t|cannot|can.t|not accept|no)\b[^.,;!?]*$/i.test(w)}
+// ---------- trained model, compact web version (exported by ml/evaluate.py, embedded by data_build/build_model.py)
+const WEBMODEL=(()=>{try{const n=document.getElementById("web-model");if(!n)return null;const M=JSON.parse(n.textContent);M.parts.forEach(p=>{p.index=new Map(p.features.map((f,i)=>[f,i]))});return M}catch(e){console.error("model failed to load",e);return null}})();
+function mlScore(text){if(!WEBMODEL)return null;const s=text.toLowerCase();let total=WEBMODEL.intercept;
+ for(const p of WEBMODEL.parts){const grams=[];
+  if(p.kind==="w"){const tok=(s.match(/[\p{L}\p{N}_]+/gu)||[]).filter(t=>Array.from(t).length>=2);
+   for(let n=p.ngram[0];n<=p.ngram[1];n++)for(let i=0;i+n<=tok.length;i++)grams.push(tok.slice(i,i+n).join(" "))}
+  else{for(const w0 of s.replace(/\s\s+/g," ").split(/\s+/).filter(Boolean)){const w=Array.from(" "+w0+" ");
+   for(let n=p.ngram[0];n<=p.ngram[1];n++){let o=0;grams.push(w.slice(0,n).join(""));while(o+n<w.length){o++;grams.push(w.slice(o,o+n).join(""))}if(o===0)break}}}
+  const tf=new Map();for(const g of grams){const i=p.index.get(g);if(i!==undefined)tf.set(i,(tf.get(i)||0)+1)}
+  let norm=0,dot=0;for(const[i,c]of tf){const v=(1+Math.log(c))*p.idf[i];norm+=v*v;dot+=v*p.coef[i]}
+  if(norm>0)total+=dot/Math.sqrt(norm)}
+ return total}
+function analyze({message,sender,urlOnly,call,model}){
+ const ev=[];let n=0;const add=e=>ev.push({id:"E"+(++n),kind:"indicator",...e});
+ const text=message||"";const claims=INST.test(text)||INST.test(sender||"")||BRAND_TEXT.test(text);
+ for(const r of RULES){if(r.call&&!call)continue;r.re.lastIndex=0;let m;while((m=r.re.exec(text))){if(NEGATABLE.has(r.cat)&&negated(text,m.index))continue;add({cat:r.cat,w:r.w,label:r.label,why:r.why,fix:r.fix,start:m.index,end:m.index+m[0].length,support:m[0],mod:"Text rules"})}}
+ const ctx=[...text.matchAll(CONTEXT)];if(ctx.length)add({cat:"context",w:0,kind:"context",label:"University context: "+[...new Set(ctx.map(m=>m[0].toLowerCase()))].join(", "),why:"Mentioning these terms is normal. They only help match the right verification resources.",mod:"University context"});
+ const urlRe=new RegExp("(?<![@\\w.-])(?:https?:\\/\\/[^\\s<>\"')]+|www\\.[^\\s<>\"')]+|(?:[a-z0-9-]+\\.)+(?:"+TLD+")\\b(?:\\/[^\\s<>\"')]*)?)","gi");
+ const seen=[];let m;while((m=urlRe.exec(text))){const raw=m[0].replace(/[.,;:!?]+$/,"");seen.push({raw,start:m.index,end:m.index+raw.length})}
+ if(urlOnly)seen.push({raw:urlOnly,start:null,end:null});
+ for(const s of seen)for(const f of analyzeURL(s.raw,claims))add({...f,start:s.start,end:s.end,support:s.raw,mod:"URL analysis",related:s.raw});
+ let sendStatus="not applicable";
+ if(sender&&sender.trim()){sendStatus="completed";const em=sender.match(/[\w.+-]+@([\w-]+(?:\.[\w-]+)+)/);
+  if(em){const d=em[1].toLowerCase();if(official(d))add({cat:"sender-official",w:0,kind:"context",label:"Sender domain matches a known official domain ("+registrable(d)+")",why:"A matching domain does not prove this message was really sent by the institution. Addresses can be spoofed and we can’t check SPF, DKIM or DMARC from pasted text.",mod:"Sender analysis",limit:"No email authentication evidence."});
+   else if(brandInHost(d))add({cat:"sender-lookalike",w:3,label:"Sender domain imitates an institution",why:"“"+registrable(d)+"” is not an official domain.",fix:"Do not reply.",mod:"Sender analysis"});
+   else if(FREEMAIL.includes(d)&&claims)add({cat:"sender-free",w:2,label:"Institutional message from a free email service",why:"Offices normally write from their own domain, not "+d+".",fix:"Confirm through the official directory.",mod:"Sender analysis"});
+   else add({cat:"sender-unverified",w:0,kind:"context",label:"Sender domain “"+registrable(d)+"” is unverified",why:"No institutional record matches it.",mod:"Sender analysis"})}
+  else if(INST.test(sender)&&!/cuny\.edu/i.test(sender))add({cat:"sender-name",w:1,label:"Sender name mentions an institution without a verifiable address",why:"Display names are easy to fake.",mod:"Sender analysis"})}
+ let mlOut=null;if(model!==false&&text.trim()&&WEBMODEL){const sc=mlScore(text);mlOut={score:sc,threshold:WEBMODEL.threshold,flagged:sc>=WEBMODEL.threshold};
+  if(mlOut.flagged)add({cat:"ml",w:1,kind:"ml",label:"Resembles scam and spam messages the model learned from",why:"SafeCheck’s trained model, built from your scam database plus about 5,000 real text messages, flagged this. On its own it can only raise the level to moderate.",mod:"Trained model",limit:"Raw model score, not a probability of fraud."})}
+ // fusion: each distinct category counts once at its max weight
+ const best={};ev.forEach(e=>{if(e.w>0&&(!best[e.cat]||e.w>best[e.cat].w))best[e.cat]=e});
+ const cats=Object.keys(best),total=cats.reduce((s,c)=>s+best[c].w,0),has=c=>cats.some(k=>k.startsWith(c));
+ const request=["codes","sensitive","payment","overpay","remote","transfer"].some(has),domainRisk=has("url-lookalike")||has("sender-lookalike")||has("url-userinfo"),pressure=has("urgency")||has("threat");
+ const trace=[];let risk,why;
+ const tiny=(text.trim().length<15)&&!seen.length&&!(sender||"").trim();
+ if(tiny){risk="inconclusive";why="Too little content to assess."}
+ else if(request&&domainRisk&&pressure&&total>=6){risk="critical";why="A request for money, codes, or personal data, a link or sender imitating an institution, and pressure were all found independently."}
+ else if((total>=3&&cats.length>=2)||cats.some(c=>best[c].w>=3)){risk="high";why="Multiple meaningful warning signs, or one strongly supported one."}
+ else if(total>=1){risk="moderate";why="At least one meaningful warning sign, but the evidence is limited."}
+ else{risk="low";why="No strong warning signs were found. This does not show the message is genuine."}
+ cats.forEach(c=>trace.push(`${best[c].label} (${c}): weight ${best[c].w}`));trace.push(`Distinct categories: ${cats.length}, total weight ${total}`,"Official-domain matches and missing sender info were not counted as safety evidence.","Policy concept-0.2 → "+risk);
+ const has2=c=>cats.includes(c);let cat="unknown";
+ if(/\b(job|hiring|assistant|position|employ)/i.test(text)&&(has2("overpay")||has2("payment")||has2("incentive")))cat="employment";
+ else if(/\b(refund|aid|fafsa|pell|grant|scholarship|tuition)/i.test(text)&&cats.length)cat="financial_aid";
+ else if(has2("credential")||has2("codes")||has("url-lookalike"))cat="account";
+ else if(has2("payment")||has2("sensitive"))cat="payment";
+ return{mlOut,risk,why,cat,ev,trace,cats,best,total,seen:seen.length,sendStatus,hasText:!!text.trim(),claims}}
+// ---------- presentation
+const RISK={low:["Low risk","○","var(--low)","No strong warning signs found. That doesn’t establish the message is genuine."],moderate:["Moderate risk","△","var(--mod)","There is a meaningful warning sign. Verify before acting."],high:["High risk","▲","var(--high)","Several warning signs. Don’t click, reply, or pay."],critical:["Critical risk","■","var(--crit)","Strong, independent evidence of a serious threat. Take protective action now."],inconclusive:["Inconclusive","?","var(--mute)","Not enough information to give a reliable assessment."]};
+const CATN={employment:"Fake job or check scam",financial_aid:"Financial aid or tuition scam",account:"Account takeover or phishing",payment:"Payment or identity request",unknown:"Not determined"};
+const RES={financial_aid:[["studentaid.gov","https://studentaid.gov","Federal student aid (FAFSA, Pell). Type this address yourself and sign in there."],["cuny.edu","https://www.cuny.edu","Start here, then find your college’s Financial Aid page."]],account:[["cuny.edu","https://www.cuny.edu","Find your college’s IT help desk from the official site."]],employment:[["cuny.edu","https://www.cuny.edu","Find your college’s career services or student employment office."]],payment:[["cuny.edu","https://www.cuny.edu","Find your college’s Bursar or Student Accounts office."]],unknown:[["cuny.edu","https://www.cuny.edu","Find the office the message claims to come from."]]};
+const REPORT=[["reportfraud.ftc.gov","https://reportfraud.ftc.gov","Report scams to the FTC."],["identitytheft.gov","https://www.identitytheft.gov","Recovery plan if identity information was exposed."]];
+function resCard(list){return list.map(([d,u,t])=>el("div",{class:"ev"},el("b",{class:"mono",text:d})," ",el("a",{href:u,target:"_blank",rel:"noopener noreferrer",text:"open official site"}),el("div",{class:"k",style:"color:var(--mute)",text:t})))}
+const SAMPLES={"Refund phishing":"Your CUNY financial aid refund is ready. You must claim it within 24 hours or your funds will be canceled. Verify your account at http://cuny-refund.example/verify","Fake campus job":"Hi! Remote assistant job for a CUNY professor, $500/week. We’ll mail you a check. Deposit the check and send back the extra by Zelle. Don’t tell anyone about this offer.","Normal registration notice":"Reminder: Spring registration opens next Monday. Check your enrollment appointment in CUNYfirst under Student Center at www.cuny.edu.","Ambiguous":"Your account needs attention. Please review your information soon."};
+Object.entries(SAMPLES).forEach(([k,v])=>$("#samples").append(el("button",{type:"button",text:k,onclick:()=>{$("#msg").value=v;upd()}})));
+const msg=$("#msg");function upd(){$("#cnt").textContent=msg.value.length.toLocaleString()+" / 20,000 characters"}msg.oninput=upd;
+$("#go").onclick=()=>{const message=msg.value,sender=$("#snd").value.trim(),urlOnly=$("#url").value.trim(),err=$("#msgErr");err.textContent="";
+ if(!message.trim()&&!urlOnly&&!sender){err.textContent="Paste a message, a link, or a sender to check.";return}
+ const b=$("#go");b.disabled=true;let r;try{r=analyze({message,sender,urlOnly,call:$("#call").checked})}catch(e){err.textContent="Analysis failed. Your text was kept. Try again.";b.disabled=false;return}
+ render(r,message);addReport(r,message);b.disabled=false;$("#result").scrollIntoView({behavior:"smooth",block:"start"})};
+function render(r,message){const R=$("#result");R.replaceChildren();const[name,ic,col,sub]=RISK[r.risk];
+ const sig=Object.keys(r.best).length;
+ R.append(el("div",{class:"panel"},el("div",{class:"risk",style:"--c:"+col},el("h2",{text:ic+" "+name}),el("p",{text:sub})),
+  el("p",{style:"margin:10px 0 4px",text:r.why}),
+  el("span",{class:"pill",text:"Possible type: "+CATN[r.cat]}),el("span",{class:"pill",text:sig+" distinct warning sign"+(sig===1?"":"s")}),
+  el("span",{class:"pill",text:"Coverage: text rules, URL analysis"+(r.sendStatus==="completed"?", sender":"")+"; trained model"})));
+ // Scam DNA
+ const hl=r.ev.filter(e=>e.start!=null&&(e.w>0||e.cat.startsWith("url")));
+ if(r.hasText&&message){const pts=[...new Set(hl.flatMap(e=>[e.start,e.end]).concat([0,message.length]))].sort((a,b)=>a-b);const dna=el("div",{class:"dna"});const panel=el("div",{class:"card"},el("p",{style:"margin:0;color:var(--mute)",text:"Select a highlighted phrase to see why it matters."}));
+  for(let i=0;i<pts.length-1;i++){const a=pts[i],z=pts[i+1],seg=message.slice(a,z),hit=hl.filter(e=>e.start<z&&e.end>a);
+   if(!hit.length){dna.append(document.createTextNode(seg));continue}
+   const btn=el("button",{type:"button","aria-pressed":"false",class:hit.some(e=>e.kind==="url")?"u":"","aria-label":"Warning sign: "+seg.trim().slice(0,60),text:seg});
+   btn.onclick=()=>{dna.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));btn.setAttribute("aria-pressed","true");panel.replaceChildren(...hit.map(e=>evCard(e)))};dna.append(btn)}
+  R.append(el("div",{class:"panel"},el("h2",{text:"Scam DNA"}),el("p",{class:"k",style:"margin:0 0 10px;color:var(--mute)",text:"Your message, exactly as submitted. Amber underline: phrase indicators. Blue dashed: link or domain findings. These are warning signs, not proof of intent."}),el("div",{class:"split"},dna,panel)))}
+ // Evidence list
+ const groups=[["Text indicators",e=>e.mod==="Text rules"],["Link findings",e=>e.mod==="URL analysis"],["Sender findings",e=>e.mod==="Sender analysis"],["University context",e=>e.mod==="University context"]];
+ const evp=el("div",{class:"panel"},el("h2",{text:"Evidence"}));let any=false;
+ groups.forEach(([t,f])=>{const l=r.ev.filter(f);if(l.length){any=true;evp.append(el("h3",{style:"margin-top:12px",text:t}),...l.map(evCard))}});
+ if(!any)evp.append(el("p",{style:"margin:0;color:var(--mute)",text:"No indicators were found in the content provided."}));R.append(evp);
+ // verify + actions
+ const acts=["Don’t click links or reply. Open the official site by typing its address yourself."];
+ const c=r.best;if(c.codes||c.credential)acts.push("Never share passwords or verification codes, and never sign in through a link from a message.");
+ if(c.payment||c.overpay)acts.push("Do not pay or deposit-and-return money. Real aid offices and employers don’t ask for gift cards or Zelle.");
+ if(c.sensitive)acts.push("Don’t send identity or banking details by message.");
+ if(Object.keys(c).some(k=>k.startsWith("url-")||k.startsWith("sender-")))acts.push("Treat the link or sender above as unverified and don’t contact it.");
+ if(r.risk!=="low")acts.push("Report it at reportfraud.ftc.gov and tell your campus IT help desk.");else acts.push("If something still feels off, verify through an official channel anyway.");
+ R.append(el("div",{class:"split"},el("div",{class:"panel"},el("h2",{text:"CampusVerify"}),el("p",{style:"margin:0 0 6px;color:var(--mute)",text:"Verify through these official sites that you open yourself. We never point you to links from the message. Institution-level only; individual campus contacts aren’t in this prototype."}),resCard(RES[r.cat]||RES.unknown),resCard(r.risk==="low"?[]:REPORT)),
+  el("div",{class:"panel"},el("h2",{text:"What to do next"}),el("ol",{class:"clean"},acts.map(a=>el("li",{text:a}))))));
+ R.append(el("div",{class:"panel"},el("h2",{text:"Have you already clicked, shared information, or sent money?"}),el("button",{class:"btn ghost",onclick:()=>goTab("recovery"),text:"Open SafeCheck Recovery"})));
+ const d=el("details",{class:"panel"},el("summary",{text:"Technical details"}),el("p",{class:"k",style:"color:var(--mute)",text:"Policy concept-0.2. Module status: text rules completed; URL analysis "+(r.seen?"completed":"not applicable")+"; sender analysis "+r.sendStatus+"; university context completed; trained model "+(r.mlOut?(r.mlOut.flagged?"flagged this":"did not flag this"):"not run")+"; threat intelligence not configured."}),el("p",{style:"margin:6px 0",text:"Decision trace:"}),el("ul",{class:"clean mono"},r.trace.map(t=>el("li",{text:t}))));R.append(d);R.append(el('p',{class:'k',style:'color:var(--mute)',text:'To keep a copy for your IT help desk or bank, use Export → PDF on this page. The copy includes the message you pasted, so share it only with people you trust.'}))}
+function evCard(e){const k={indicator:"Warning sign",url:"Link finding",context:"Context"}[e.kind]||"Finding";
+ return el("div",{class:"ev"},el("div",{},el("span",{class:"kind",text:k}),el("b",{text:e.label})),e.support?el("div",{class:"mono",style:"margin:4px 0;overflow-wrap:anywhere",text:"“"+e.support+"”"}):"",el("div",{text:e.why}),e.fix?el("div",{style:"margin-top:4px"},el("b",{text:"Do: "}),e.fix):"",e.limit?el("div",{class:"k",style:"color:var(--mute);margin-top:4px",text:"Limitation: "+e.limit}):"")}
+// ---------- Recovery
+const SC={clicked:{t:"I clicked a suspicious link",s:[["Close the page without entering anything.","Nothing more is needed if you entered nothing."],["Run a security scan on your device.","Links can sometimes trigger downloads."],["Watch your accounts over the next few weeks.","Unusual sign-ins or messages can signal a problem."]]},
+download:{t:"I downloaded an attachment",s:[["Don’t open it. Delete it and empty the trash.","Opening is what runs most malware."],["Run a security scan, and disconnect from Wi-Fi if you opened it.","This limits what it can reach."],["Change passwords from a different, clean device.","Malware can record what you type."]]},
+password:{t:"I entered my password",s:[["Go to the real site yourself and change that password now.","The attacker may already have it."],["Change it anywhere you reused it.","Attackers try stolen passwords on other sites."],["Turn on multi-factor authentication and sign out other sessions.","This blocks sign-ins even with the password."],["Contact your college’s IT help desk.","They can check the account for misuse."]]},
+code:{t:"I shared a verification code",s:[["Change the password of that account immediately.","A code lets someone sign in right now."],["Sign out of all devices and review recent activity.","Remove sign-ins you don’t recognize."],["Tell the service’s support or your IT help desk.","They can lock the account while you recover it."]]},
+personal:{t:"I shared personal information",s:[["Place a free fraud alert or credit freeze with the credit bureaus.","It makes new accounts in your name harder to open."],["Follow the plan at identitytheft.gov.","It gives step-by-step recovery for your situation."],["Check your credit reports for accounts you don’t recognize.","Free reports are available from the bureaus."]]},
+bank:{t:"I shared banking information",s:[["Call your bank now using the number on your card.","Early contact gives the best chance to stop transfers."],["Ask them to freeze or replace the card or account.","This stops further use."],["Review recent transactions and set up alerts.","Catch anything else quickly."]]},
+money:{t:"I sent money",s:[["Contact your bank or payment app immediately and ask about a recall.","Speed matters. Some transfers can be disputed."],["Keep screenshots, receipts, and names or numbers used.","Reports need this evidence."],["Report it at reportfraud.ftc.gov, and at ic3.gov if it was online.","Reports help investigators and can support disputes."],["Stop all contact with the sender.","Follow-up “recovery” offers are often a second scam."]]},
+received:{t:"I received a suspicious message",s:[["Don’t reply, click, or forward the link.","Replying confirms your number or address is active."],["Verify through an official site you open yourself.","Use CampusVerify on the Check page."],["Report and delete it.","Use your email’s report-phishing option."]]}};
+const ro=$("#rec-opts");Object.entries(SC).forEach(([k,v])=>ro.append(el("label",{style:"display:flex;gap:10px;font-weight:400;margin:6px 0"},el("input",{type:"checkbox",value:k,style:"width:18px;height:18px"}),v.t)));
+ro.addEventListener("change",()=>{const sel=[...ro.querySelectorAll("input:checked")].map(i=>i.value),out=$("#rec-out");out.replaceChildren();if(!sel.length)return;
+ const order=["money","bank","code","password","personal","download","clicked","received"].filter(k=>sel.includes(k));const steps=[];const seen=new Set();order.forEach(k=>SC[k].s.forEach(s=>{if(!seen.has(s[0])){seen.add(s[0]);steps.push(s)}}));
+ const bar=el("div"),lab=el("p",{class:"k",style:"color:var(--mute);margin:6px 0 0"});const prog=el("div",{class:"prog"},bar);
+ const upP=()=>{const d=out.querySelectorAll(".chk input:checked").length;bar.style.width=(d/steps.length*100)+"%";lab.textContent=d+" of "+steps.length+" steps done (this session only)"};
+ const p=el("div",{class:"panel"},el("h2",{text:"Your recovery checklist"}),el("p",{style:"margin:0 0 10px;color:var(--mute)",text:"Ordered by urgency for what you selected. Completing it reduces risk but can’t guarantee everything is resolved. Progress is not saved."}),prog,lab);
+ steps.forEach(([a,w])=>p.append(el("label",{class:"chk",style:"font-weight:400;margin:0"},el("input",{type:"checkbox",onchange:upP}),el("span",{},el("b",{text:a}),el("div",{style:"color:var(--mute)",text:w})))));
+ p.append(el("h3",{style:"margin-top:16px",text:"Official resources"}),...resCard(REPORT));out.append(p);upP()});
+const SIM=[
+{t:'Financial aid',scam:1,m:'Financial Aid Office: Your Pell Grant refund of $1,240 is ready. Confirm your bank login within 24 hours at http://cuny-refund-portal.example or it will be returned.',w:'A real office won’t ask you to confirm a bank login through a link, and that link is not an official domain. The 24-hour deadline is pressure.'},
+{t:'Registrar notice',scam:0,m:'Reminder: the last day to withdraw from a course without a grade is Friday. You can withdraw in CUNYfirst under Student Center. Questions? Contact your college’s Registrar.',w:'It has a deadline but asks for no money, codes, or logins, and it points to a system you already use. A deadline alone is not a red flag. Still confirm dates in your own CUNYfirst.'},
+{t:'Campus job',scam:1,m:'Paid research assistant, $600/week, work from home. We’ll send you a cashier’s check to buy equipment. Deposit it and Zelle the vendor. Keep this confidential.',w:'This is the fake-check pattern: you deposit a check, send real money, and the check bounces later. Secrecy and Zelle are added warning signs.'},
+{t:'Tuition bill',scam:0,m:'Your tuition bill is now available. View it by signing in to CUNYfirst directly at www.cuny.edu. Payment plans are available through the Bursar.',w:'It asks you to go to the official site yourself and requests nothing in the message. Even so, type the address or use your bookmark.'},
+{t:'Student housing',scam:1,m:'Room for rent near campus, $700 including utilities. I’m abroad, so send the deposit by Cash App and I’ll mail the keys.',w:'Landlords who can’t show the place and want a deposit by Cash App are a classic rental scam. You can’t get that money back.'},
+{t:'IT help desk',scam:1,m:'Your email storage is full. Reply with your password and verification code to avoid suspension.',w:'No help desk asks for your password or a verification code. A code gives someone immediate access to your account.'}];
+let si=0,score=0,stage='pre',pre=0,post=0;
+const QZ=[{m:'Your CUNYfirst account will be locked today. Log in at http://cunyfirst-login.example to keep access.',s:1},{m:'Reminder: the finals schedule is posted. Check it in CUNYfirst or on your college’s website.',s:0},{m:'Congrats! You were selected for a $2,000 grant. Pay a $49 processing fee by gift card to receive it.',s:1}];
+function quiz(){const box=$('#sim');box.replaceChildren();
+ if(stage==='done'){box.append(el('div',{class:'panel'},el('h2',{text:'Your before-and-after check'}),el('p',{text:'Before the scenarios: '+pre+' of 3. After: '+post+' of 3. Scenarios: '+score+' of '+SIM.length+'.'}),el('p',{style:'color:var(--mute)',text:'Three questions are far too few to prove learning. This is a personal check, not a study result. Nothing is saved.'}),el('button',{class:'btn',type:'button',text:'Start over',onclick:()=>{si=0;score=0;pre=0;post=0;stage='pre';simRender()}})));return}
+ let i=0,sc=0;const p=el('div',{class:'panel'});box.append(p);
+ const step=()=>{if(i>=QZ.length){if(stage==='pre'){pre=sc;stage='sim'}else{post=sc;stage='done'}simRender();return}
+  p.replaceChildren(el('h2',{text:(stage==='pre'?'Quick starting check':'Quick final check')+' ('+(i+1)+' of 3)'}),el('p',{style:'color:var(--mute)',text:'Educational samples. Answers are not shown until the end.'}),el('div',{class:'dna',text:QZ[i].m}),el('div',{class:'actions'},[['Looks like a scam',1],['Looks legitimate',0]].map(([t,v])=>el('button',{class:'btn ghost',type:'button',text:t,onclick:()=>{if(v===QZ[i].s)sc++;i++;step()}}))))};step()}
+function simRender(){const box=$('#sim');box.replaceChildren();
+ if(stage==='sim'&&si>=SIM.length)stage='post';
+ if(stage!=='sim')return quiz();
+ if(si>=SIM.length){box.append(el('div',{class:'panel'},el('h2',{text:'Finished'}),el('p',{text:'You judged '+score+' of '+SIM.length+' correctly this session. Nothing is saved.'}),el('button',{class:'btn',type:'button',text:'Start over',onclick:()=>{si=0;score=0;simRender()}})));return}
+ const s=SIM[si],p=el('div',{class:'panel'}),bar=el('div'),q=el('div',{style:'margin-top:14px'});bar.style.width=(si/SIM.length*100)+'%';
+ p.append(el('p',{style:'margin:0 0 6px;color:var(--mute);font-size:.9rem',text:'Scenario '+(si+1)+' of '+SIM.length+': '+s.t+' (educational sample, written for this exercise)'}),el('div',{class:'prog'},bar),el('div',{class:'dna',style:'margin-top:12px',text:s.m}),q);box.append(p);
+ const ask=(label,opts,cb)=>q.replaceChildren(el('h3',{text:label}),el('div',{class:'actions'},opts.map(([t,v])=>el('button',{class:'btn ghost',type:'button',text:t,onclick:()=>cb(v)}))));
+ ask('Is this message a scam?',[['Looks like a scam',1],['Looks legitimate',0]],v=>{const ok=v===s.scam;if(ok)score++;
+  ask('What would you do next?',[['Click the link or reply to check','a'],['Open the official site myself and check there','b'],['Forward it to friends and ask','c']],a=>{
+   const r=analyze({message:s.m}),R=RISK[r.risk];
+   q.replaceChildren(el('h3',{text:ok?'You judged this correctly.':'Not quite.'}),el('p',{text:'Answer key: '+(s.scam?'a scam. ':'legitimate. ')+s.w}),
+    el('p',{text:a==='b'?'Your next step was the safest one: verify through an official site you open yourself.':'Safest next step: don’t use the message’s links or replies. Open the official site yourself.'}),
+    el('div',{class:'card'},el('div',{class:'k',style:'color:var(--mute)',text:'SafeCheck Scan on this message (the real engine, separate from the answer key)'}),el('b',{text:R[1]+' '+R[0]}),el('div',{text:r.ev.filter(e=>e.w>0).map(e=>e.label).join('; ')||'No warning signs matched.'})),
+    el('div',{class:'actions'},el('button',{class:'btn',type:'button',text:si+1<SIM.length?'Next scenario':'See results',onclick:()=>{si++;simRender()}})))})})}
+const LANGS=[['en','English',1],['es','Español',1],['fr','Français',0],['ar','العربية',0],['zh','中文',0],['it','Italiano',0],['pt','Português',0],['ru','Русский',0]];
+const ES={'Check a message':'Revisar un mensaje','Spot the scam':'Detecta la estafa','Recovery':'Recuperación','Scam alerts':'Alertas de estafas','About':'Acerca de','Protecting students. Not just inboxes.':'Protegemos a los estudiantes, no solo los correos.','Paste a suspicious message and see exactly which phrases and links raise concern, how to verify the claim yourself, and what to do next. Nothing you paste is stored or sent anywhere. The analysis runs in this page.':'Pega un mensaje sospechoso y mira exactamente qué frases y enlaces generan dudas, cómo verificar tú mismo la información y qué hacer después. Nada de lo que pegues se guarda ni se envía a ningún lado. El análisis se ejecuta en esta página.','Financial aid':'Ayuda financiera','Tuition':'Matrícula','Campus jobs':'Empleos en el campus','Student housing':'Vivienda estudiantil','Account alerts':'Alertas de cuenta','Educational samples (clearly synthetic):':'Ejemplos educativos (claramente sintéticos):','Refund phishing':'Phishing de reembolso','Fake campus job':'Empleo falso en el campus','Normal registration notice':'Aviso normal de inscripción','Ambiguous':'Ambiguo','Message':'Mensaje','Links are never opened or visited.':'Nunca se abren ni se visitan los enlaces.','Sender (optional)':'Remitente (opcional)','URL only (optional)':'Solo un enlace (opcional)','Analyze':'Analizar','This was a phone call or voicemail (type what the caller said)':'Fue una llamada o mensaje de voz (escribe lo que dijo la persona)','Low risk':'Riesgo bajo','Moderate risk':'Riesgo moderado','High risk':'Riesgo alto','Critical risk':'Riesgo crítico','Inconclusive':'No concluyente','No strong warning signs found. That doesn’t establish the message is genuine.':'No se encontraron señales de alerta fuertes. Eso no demuestra que el mensaje sea genuino.','There is a meaningful warning sign. Verify before acting.':'Hay una señal de alerta importante. Verifica antes de actuar.','Several warning signs. Don’t click, reply, or pay.':'Varias señales de alerta. No hagas clic, no respondas y no pagues.','Strong, independent evidence of a serious threat. Take protective action now.':'Evidencia fuerte e independiente de una amenaza grave. Toma medidas de protección ahora.','Not enough information to give a reliable assessment.':'No hay información suficiente para una evaluación confiable.','Scam DNA':'ADN de la estafa','Evidence':'Evidencia','What to do next':'Qué hacer ahora','Technical details':'Detalles técnicos','Text indicators':'Indicadores en el texto','Link findings':'Hallazgos en enlaces','Sender findings':'Hallazgos del remitente','University context':'Contexto universitario','Have you already clicked, shared information, or sent money?':'¿Ya hiciste clic, compartiste información o enviaste dinero?','Open SafeCheck Recovery':'Abrir Recuperación de SafeCheck','Already clicked or shared information?':'¿Ya hiciste clic o compartiste información?','What happened?':'¿Qué pasó?','Your recovery checklist':'Tu lista de recuperación','I received a suspicious message':'Recibí un mensaje sospechoso','I clicked a suspicious link':'Hice clic en un enlace sospechoso','I downloaded an attachment':'Descargué un archivo adjunto','I entered my password':'Ingresé mi contraseña','I shared a verification code':'Compartí un código de verificación','I shared personal information':'Compartí información personal','I shared banking information':'Compartí información bancaria','I sent money':'Envié dinero','Looks like a scam':'Parece una estafa','Looks legitimate':'Parece legítimo','Is this message a scam?':'¿Este mensaje es una estafa?','Next scenario':'Siguiente escenario','Start over':'Reiniciar'};
+const orig=new WeakMap();let lang='en';
+const tx=s=>{const m=s.match(/^(\s*)([○△▲■?]\s)?([\s\S]*?)(\s*)$/);return ES[m[3]]!==undefined?m[1]+(m[2]||'')+ES[m[3]]+m[4]:s};
+function apply(root){const f=n=>{if(!orig.has(n))orig.set(n,n.nodeValue);n.nodeValue=lang==='es'?tx(orig.get(n)):orig.get(n)};if(root.nodeType===3){f(root);return}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))f(n)}
+const lsel=$('#lang');LANGS.forEach(([c,n,ok])=>lsel.append(el('option',{value:c,...(ok?{}:{disabled:''}),text:ok?n:n+' (coming soon)'})));
+const lnote=el('p',{style:'display:none;color:var(--mute);font-size:.88rem;margin:0 0 14px',text:'Traducción preliminar, aún sin revisión de hablantes nativos. Las explicaciones detalladas de las señales siguen en inglés. / Draft Spanish translation, not yet reviewed by native speakers. Detailed warning-sign explanations remain in English.'});document.querySelector('main').prepend(lnote);
+const lobs=new MutationObserver(ms=>{if(lang!=='es')return;lobs.disconnect();ms.forEach(m=>m.addedNodes.forEach(apply));lobs.observe(document.body,{childList:true,subtree:true})});lobs.observe(document.body,{childList:true,subtree:true});
+lsel.onchange=()=>{lang=lsel.value;document.documentElement.lang=lang;lnote.style.display=lang==='es'?'block':'none';apply(document.body)};
+// ---------- NYC equity section (data embedded from analysis.py outputs by data_build/build_equity.py)
+(function(){const node=document.getElementById('equity-data'),host=document.getElementById('equity');if(!node||!host)return;
+ let D;try{D=JSON.parse(node.textContent)}catch(e){return}
+ const boro=z=>{const p=z.slice(0,3);return['100','101','102'].includes(p)?'Manhattan':p==='103'?'Staten Island':p==='104'?'Bronx':p==='112'?'Brooklyn':p==='110'?'Queens/Nassau border':'Queens'};
+ const pct=v=>(v*100).toFixed(1)+'%';
+ const row=(t,what,not)=>el('div',{class:'ev'},el('div',{},el('b',{text:t})),el('div',{text:what}),el('div',{class:'k',style:'color:var(--mute);margin-top:2px',text:'What this does not show: '+not}));
+ const tbl=el('table',{},el('thead',{},el('tr',{},['ZIP','Area (from ZIP)','Households with no internet','Public Wi-Fi hotspots','Public computer centers','DCWP complaints'].map(h=>el('th',{scope:'col',text:h})))),
+  el('tbody',{},D.zips.map(z=>el('tr',{},el('td',{class:'mono',text:z.zip}),el('td',{text:boro(z.zip)}),
+   el('td',{},el('div',{style:'display:flex;align-items:center;gap:8px;min-width:130px'},el('span',{text:pct(z.no_internet),style:'min-width:3.2em'}),el('div',{style:'height:8px;border-radius:2px;background:var(--blue);width:'+Math.round(z.no_internet/0.35*90)+'px','aria-hidden':'true'}))),
+   el('td',{text:String(z.wifi)}),el('td',{text:String(z.centers)}),el('td',{text:String(z.dcwp)})))));
+ host.append(el('div',{class:'panel'},el('h2',{text:'Why this matters in New York City'}),
+  el('p',{style:'margin:0 0 10px;color:var(--mute)',text:'These figures come from the team’s own analysis of NYC Open Data (NYPD fraud complaints, DCWP consumer complaints, and broadband adoption by ZIP code). They are raw counts, not adjusted for population, and they describe patterns, not causes.'}),
+  row('Fraud complaints are widespread.',D.top_borough+' has the most NYPD fraud and identity-theft complaints in the data we used: '+D.top_borough_n+' of '+D.fraud_total+'.','whether students specifically were targeted, or how many scams never get reported.'),
+  row('Victims aged 18–24 are '+D.age_18_24_share+'% of complaints with a known age.','That is the share for the college-age group in NYPD complaints.','that students are rarely targeted. National reporting from the FTC and BBB finds young adults lose money to scams often. Many never report to police, and 18–24 is a narrow age band.'),
+  row('DCWP complaints led to about $'+Number(D.refunds.replace(/,/g,'')).toLocaleString('en-US')+' in refunds.','This is the consumer-protection side of the picture: the city recovers money for people who file complaints.','that this money came from scams. DCWP complaints cover all consumer issues, such as overcharges and unlicensed businesses.'),
+  row('ZIPs with less internet access tend to have more DCWP complaints (rho = '+D.rho+', '+D.rho_word+').','Across '+D.zips_in_broadband+' ZIP codes, a higher share of households without internet goes along with more complaints.','cause and effect. Raw counts favor larger ZIPs, and we have not confirmed whether the DCWP ZIP is the consumer’s or the business’s.')));
+ host.append(el('div',{class:'panel'},el('h2',{text:D.priority_count+' priority ZIP codes for outreach'}),
+  el('p',{style:'margin:0 0 10px',text:'These ZIPs are in the top quarter for households with no internet access ('+pct(D.p75_no_internet)+' or more) and in the bottom half for public Wi-Fi hotspots ('+D.median_wifi+' or fewer). Where fewer households have internet at home, people may lean more on phones and public connections. SafeCheck is built to work without an account and stores nothing.'}),
+  el('div',{style:'overflow-x:auto'},tbl),
+  el('p',{class:'k',style:'color:var(--mute);margin:10px 0 0',text:'Check before using this for outreach: a few ZIPs (for example 10097 and 11251) show almost no complaints or computer centers, so they may be non-residential. The area label is inferred from the ZIP prefix. The date range of the underlying data isn’t shown here. Source files: outputs/priority_zips.csv and outputs/key_findings.txt.'})));
+})();
+// ---------- Job offer check
+RULES.push({cat:'offchannel',w:1.5,label:'Moves the job conversation to a private chat app',re:/\b(?:interview|hiring|job|position|recruiter|onboarding|manager)\b[\s\S]{0,150}?\b(?:whatsapp|telegram|wechat)\b|\b(?:whatsapp|telegram|wechat)\b[\s\S]{0,150}?\b(?:interview|hiring|job|position|recruiter|onboarding|manager)\b/gi,why:'Real employers interview by email, video, or in person. Private chat apps leave no record and are common in job scams.',fix:'Ask for a video call or an on-campus meeting and verify the employer through your career office.'},
+{cat:'equipment',w:3,label:'Asks you to buy equipment or supplies yourself',re:/\b(?:buy|purchase|order) (?:your |the |own |all )?(?:equipment|laptop|supplies|software|computer|gift cards?)\b/gi,why:'Employers supply equipment. Being told to buy it first, even with a promise of repayment, is a classic fake-check setup.',fix:'Do not buy anything for a job you have not verified.'},
+{cat:'easyhire',w:.5,label:'Hired with no interview',re:/\b(?:no interview|hired on the spot|instantly hired|guaranteed (?:job|hire))\b/gi,why:'Real jobs usually involve an application and some screening. Weak evidence on its own.',fix:'Look the employer up through your career office.'});
+(function(){const host=$('#jobs-ui');if(!host)return;
+ const Q=[
+  ['They contacted me first and I never applied.',0],
+  ['They want me to deposit a check or money order, or they mailed me a check or paycheck before I started.',1],
+  ['They want me to buy equipment, software, or gift cards with my own money, even if they promise to repay me.',1],
+  ['They ask me to send part of the money to someone else, or to forward packages.',1],
+  ['I have to pay a fee (training, background check, uniform, “registration”) before I can start.',1],
+  ['They asked for my Social Security number or bank login before a formal offer.',1],
+  ['The interview is only through a chat app (Telegram, WhatsApp, text) with no video call or office visit.',0],
+  ['The pay is far above normal for the work, with no experience needed.',0],
+  ['I can’t find this employer or job through my college’s career office or Handshake, and I can’t confirm who they are another way.',0]];
+ const paste=el('textarea',{id:'jobmsg',maxlength:'20000','aria-label':'Job offer text',placeholder:'Paste the job posting, recruiter message, or offer here.'});
+ const pres=el('div',{'aria-live':'polite'});
+ const go=el('button',{class:'btn',type:'button',text:'Check this offer'});
+ go.onclick=()=>{pres.replaceChildren();const m=paste.value;if(!m.trim()){pres.append(el('p',{class:'err',role:'alert',text:'Paste the offer text to check it.'}));return}
+  const r=analyze({message:m}),R=RISK[r.risk],ev=r.ev.filter(e=>e.w>0||e.kind==='url');
+  pres.append(el('div',{class:'risk',style:'--c:'+R[2]+';margin-top:14px'},el('h2',{text:R[1]+' '+R[0]}),el('p',{text:R[3]})),el('p',{text:r.why}),...ev.map(evCard),
+   el('p',{class:'k',style:'color:var(--mute)',text:'This reads the text only. It can’t confirm who the employer is, so answer the questions below and use the verification steps too.'}))};
+ host.append(el('div',{class:'panel'},el('h2',{text:'1. Paste the offer'}),paste,el('div',{class:'actions'},go),pres));
+ const out=el('div',{'aria-live':'polite',style:'margin-top:12px'});
+ const upd=()=>{const checks=[...host.querySelectorAll('.jq input')];const hit=checks.map((c,i)=>c.checked?i:-1).filter(i=>i>=0);
+  const strong=hit.filter(i=>Q[i][1]).length,weak=hit.length-strong;out.replaceChildren();if(!hit.length){out.append(el('p',{style:'color:var(--mute);margin:0',text:'Tick anything that matches. No answers yet.'}));return}
+  const lvl=strong?'critical':(weak>=2?'high':'moderate'),R=RISK[lvl];
+  const head=strong?'Stop. Don’t continue with this “job.”':(weak>=2?'High caution. Several warning signs.':'Caution. One warning sign.');
+  out.append(el('div',{class:'risk',style:'--c:'+R[2]},el('h2',{text:R[1]+' '+head}),el('p',{text:strong?'Requests to deposit checks, buy equipment, send money, pay fees, or hand over identity details are the core of job scams. Real employers do not ask for these.':'A warning sign is not proof. Verify the employer through your college’s career office before you reply.'})),
+   el('ul',{class:'clean'},el('li',{text:'Don’t deposit anything, buy anything, send money, or share your SSN or bank login.'}),el('li',{text:'Stop replying, and don’t use links or phone numbers from the message.'}),el('li',{text:'If you already did something, open Recovery for steps.'}),el('li',{text:'Report it at reportfraud.ftc.gov and tell your college’s career office.'})))};
+ host.append(el('div',{class:'panel'},el('h2',{text:'2. Answer these questions'}),el('p',{style:'margin:0 0 6px;color:var(--mute)',text:'Tick everything that is true about the offer.'}),
+  ...Q.map(([t],i)=>el('label',{class:'chk jq',style:'font-weight:400;margin:0'},el('input',{type:'checkbox',onchange:upd}),el('span',{text:t}))),out));upd();
+ host.append(el('div',{class:'panel'},el('h2',{text:'3. How to check a real job'}),
+  el('ol',{class:'clean'},
+   el('li',{text:'Look for the job through your college’s career office or Handshake. At several CUNY colleges, Federal Work-Study jobs are posted on Handshake.'}),
+   el('li',{text:'Ask for the duties, pay, and hours in writing. Real employers send them. Scammers often refuse.'}),
+   el('li',{text:'Find the company’s official website yourself and search its name with the word “scam.” Don’t use links from the message.'}),
+   el('li',{text:'A new employer who mails your first paycheck before you start is a red flag. That is how the fake-check scam works.'}),
+   el('li',{text:'Talk to someone you trust, such as your career office or an advisor, before you accept.'})),
+  el('p',{style:'margin:10px 0 0'},el('a',{href:'https://www.cuny.edu',target:'_blank',rel:'noopener noreferrer',text:'cuny.edu'}),' · ',el('a',{href:'https://reportfraud.ftc.gov',target:'_blank',rel:'noopener noreferrer',text:'reportfraud.ftc.gov'}))));
+ host.append(el('div',{class:'panel'},el('h2',{text:'Why this matters'}),el('p',{style:'margin:0',text:'The FTC reports that job-scam reports tripled between 2020 and 2024 and that reported losses rose from $90 million to $501 million. Fake-check jobs aimed at college students are a leading pattern. This tool gives general warning signs. It can’t verify any specific employer and isn’t a CUNY service.'})))})();
+// ---------- Real jobs tab + redacted report builder
+(function(){
+ const host=$('#work-ui');if(host){
+  const P=[
+   {n:'Federal Work-Study',w:'Part-time jobs for students with financial need, on campus or at approved off-campus agencies, paid with the help of federal funds.',who:'Students whose FAFSA shows financial need. Awards are limited and can run out, and filing the FAFSA early improves your chances.',how:'File the FAFSA, check your award in CUNYfirst, then look for jobs through your college’s student employment page or Handshake. At Guttman, all Federal Work-Study jobs are posted on Handshake.',s:[['Queens College: Federal Work-Study','https://www.qc.cuny.edu/faid/federal-work-study/'],['Guttman: aid programs and Handshake','https://guttman.cuny.edu/students/the-hub/financial-aid/federal-financial-aid-programs/']]},
+   {n:'NYC Public Service Corps',w:'Paid internships at New York City government agencies, offered with a Federal Work-Study track or an academic-credit track.',who:'CUNY students. The paid track uses Federal Work-Study.',how:'Contact your college’s financial aid office or career services to apply.',s:[['Guttman: Public Service Corps','https://guttman.cuny.edu/students/the-hub/financial-aid/federal-financial-aid-programs/'],['Hostos Internship Hub','https://hostos.cuny.edu/Administrative-Offices/Office-of-Academic-Affairs/Offices-and-Special-Programs/Career-Services-Office/Students/Co-op/Hostos-Internship-Hub']]},
+   {n:'CUNY Spring Forward',w:'Paid internships meant to give students their first paid work experience.',who:'Current CUNY undergraduates who have had no prior paid internship.',how:'Ask your college’s career office for the current application window.',s:[['Kingsborough: paid internship programs','https://www.kbcc.cuny.edu/career/paid-internship-programs.html']]},
+   {n:'CUNY Cultural Corps',w:'Paid work experience in New York City’s arts and cultural sector.',who:'Eligibility rules apply, such as being matriculated. Check the current requirements.',how:'Applications go through Handshake. Windows open and close each year.',s:[['Kingsborough: paid internship programs','https://www.kbcc.cuny.edu/career/paid-internship-programs.html'],['Hostos Internship Hub','https://hostos.cuny.edu/Administrative-Offices/Office-of-Academic-Affairs/Offices-and-Special-Programs/Career-Services-Office/Students/Co-op/Hostos-Internship-Hub']]},
+   {n:'CUNY internships with NYC agencies',w:'Internships with city agencies, boards, and commissions in areas such as tech, engineering, public health, and finance.',who:'CUNY students.',how:'Application windows open and close. The city’s page showed applications closed when we checked, so confirm the current dates.',s:[['NYC Jobs: CUNY Internships','https://www.nyc.gov/employment/programs/cuny-internships']]},
+   {n:'Your college’s career office and Handshake',w:'Every college’s career office posts jobs and internships and can confirm whether an employer is genuine.',who:'Current students and alumni.',how:'Sign in to Handshake with your CUNYfirst login through your college’s page, or visit the career center.',s:[['Queens College Handshake','https://www.qc.cuny.edu/academics/cei/handshake/'],['Hunter Career Center','https://hunter.cuny.edu/students/career-center/employers']]}];
+  host.append(el('div',{class:'panel'},el('p',{style:'margin:0',text:'Last checked December 5, 2026, from the pages linked on each card. Programs, pay, and deadlines change, so confirm on the source. SafeCheck does not post, rank, or vouch for individual employers or listings. If an offer asks you to pay, deposit a check, or buy equipment, use Job check.'})));
+  P.forEach(p=>host.append(el('div',{class:'panel'},el('h2',{text:p.n}),el('p',{style:'margin:0 0 6px',text:p.w}),
+   el('p',{style:'margin:0 0 6px'},el('b',{text:'Who it’s for: '}),p.who),el('p',{style:'margin:0 0 8px'},el('b',{text:'How to start: '}),p.how),
+   el('p',{class:'k',style:'margin:0;color:var(--mute)'},'Sources: ',...p.s.flatMap(([t,u],i)=>[i?' · ':'',el('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:t})])))));
+  host.append(el('div',{class:'panel'},el('h2',{text:'For employers who want to hire CUNY students'}),el('p',{style:'margin:0 0 8px',text:'The CUNY Industry Support Hub helps employers host interns, take part in job fairs, offer workplace tours and mentoring, train apprentice cohorts, and build a talent pipeline. Some employers may qualify for a subsidized internship program where CUNY provides the wages, subject to an application and restrictions.'}),
+   el('a',{href:'https://www.nyc.gov/employers/services/cuny-industry-support-hub/',target:'_blank',rel:'noopener noreferrer',text:'NYC: CUNY Industry Support Hub'})))}
+ // ----- redacted report
+ const redact=t=>{let urls=[];
+  let s=t.replace(/\b\d{3}-\d{2}-\d{4}\b/g,'[SSN removed]').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,'[email removed]')
+   .replace(/\b(?:https?:\/\/|www\.)[^\s<>"')]+/gi,m=>{try{const u=new URL(/^https?:/i.test(m)?m:'http://'+m);const d=u.hostname.replace(/\./g,'[.]');urls.push(d);return 'hxxp://'+d+'/[path removed]'}catch(e){return '[link removed]'}})
+   .replace(/(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g,'[phone removed]').replace(/\b\d{6,}\b/g,'[number removed]');
+  return {s,urls:[...new Set(urls)]}};
+ window.addReport=function(r,message){const R=$('#result');if(!R||!R.children.length)return;
+  const inc=el('input',{type:'checkbox',id:'repInc'}),ta=el('textarea',{readonly:'',style:'min-height:210px;font-family:"IBM Plex Mono",monospace;font-size:.85rem','aria-label':'Redacted summary'}),st=el('span',{class:'k',style:'color:var(--mute)',role:'status'});
+  const build=()=>{const x=redact(message||'');const L=['SafeCheck summary (an automated check of pasted text; not an official report)','Date: '+new Date().toLocaleDateString(),'Risk level: '+RISK[r.risk][0],'Possible type: '+CATN[r.cat],'','Warning signs found:'];
+   const ws=[...new Set(r.ev.filter(e=>e.w>0).map(e=>'- '+e.label))];L.push(...(ws.length?ws:['- none']));
+   if(x.urls.length){L.push('','Link domains (made safe to paste):',...x.urls.map(u=>'- '+u))}
+   if(inc.checked&&message.trim()){L.push('','Message with personal details removed:',x.s)}
+   L.push('','Limits: the sender and email authentication were not verified. Names and street addresses are not removed automatically.');ta.value=L.join('\n')};
+  inc.onchange=build;build();
+  const copy=el('button',{class:'btn',type:'button',text:'Copy summary'});copy.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);st.textContent=' Copied.'}catch(e){ta.removeAttribute('readonly');ta.select();st.textContent=' Press Ctrl+C or Cmd+C to copy.'}};
+  R.append(el('div',{class:'panel'},el('h2',{text:'Report it safely'}),el('p',{style:'margin:0 0 8px;color:var(--mute)',text:'A summary you can send to your bank, your college’s IT help desk, or the FTC. By default it leaves out the message itself.'}),
+   el('label',{style:'display:flex;gap:8px;align-items:center;font-weight:400;margin:0 0 10px'},inc,'Include the message with personal details removed'),ta,
+   el('div',{class:'actions'},copy,st),el('p',{class:'k',style:'color:var(--mute);margin:10px 0 0',text:'Emails, phone numbers, long numbers, Social Security numbers, and link paths are removed automatically. Names and addresses are not, so read it before you send it.'}),
+   el('p',{style:'margin:8px 0 0'},el('a',{href:'https://reportfraud.ftc.gov',target:'_blank',rel:'noopener noreferrer',text:'Report to the FTC'}))))}})();
+simRender();
+</script></body></html>

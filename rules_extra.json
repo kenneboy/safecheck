@@ -1,0 +1,130 @@
+[
+ {
+  "cat": "account_alert",
+  "w": 1.5,
+  "label": "Says your account, card, or payment has a problem",
+  "re": "\\b(?:account|access|card|payment|apple id|subscription|membership|premium|wallet|password)\\b[^.]{0,40}\\b(?:has been|is|was|have been)\\b[^.]{0,20}\\b(?:locked|limited|suspended|paused|declined|compromised|restricted|disabled|on hold|expir\\w*)\\b|\\bpayment (?:was )?declined\\b|\\bbilling (?:issue|problem)\\b|\\b(?:unusual|suspicious) (?:sign-?in|login|activity|withdrawal|purchase)\\b|\\bsomeone tried to log ?in\\b|\\bpassword expires\\b",
+  "why": "Fake account alerts create fear so you click or call before checking.",
+  "fix": "Open the company's app or type its website yourself. Don't use the link or number in the message."
+ },
+ {
+  "cat": "billing_pressure",
+  "w": 1.5,
+  "label": "Claims you owe a toll, fine, or delivery fee",
+  "re": "\\b(?:unpaid|outstanding|overdue) (?:toll|balance|fee|invoice|bill|parking|violation|fines?)\\b|\\b(?:unpaid|outstanding) \\w+ (?:violation|balance|toll)\\b|\\b(?:package|parcel|delivery|shipment)\\b[^.]{0,40}\\b(?:on hold|held|could not be delivered|undeliverable|attempted)\\b|\\battempted (?:delivery|to deliver)\\b|\\bincomplete address\\b|\\b(?:redeliver\\w*|reschedule (?:a )?(?:new )?delivery|schedule a new delivery)\\b",
+  "why": "Toll, parking, and package-fee texts are among the most common scams right now. Real agencies and carriers rarely text a payment link.",
+  "fix": "Check your account on the official site or app you already use."
+ },
+ {
+  "cat": "callback",
+  "w": 1,
+  "label": "Asks you to call a phone number in the message",
+  "re": "\\bcall\\b[^.]{0,40}(?:\\+?1[\\s.-]?)?\\(?\\d{3}\\)?[\\s.-]\\d{3}[\\s.-]\\d{4}",
+  "why": "Scammers give their own number so you reach them, not the real company.",
+  "fix": "Call the number on the back of your card or on the official website."
+ },
+ {
+  "cat": "fraudreply",
+  "w": 1,
+  "label": "Asks you to confirm a purchase by replying",
+  "re": "\\bdid you (?:attempt|make|authorize|try)\\b[^?]{0,80}\\?",
+  "why": "Real banks send these, but so do scammers, who then call pretending to be the fraud team.",
+  "fix": "Check the purchase in your bank's app. Never give a code to someone who calls you."
+ },
+ {
+  "cat": "newnumber",
+  "w": 1.5,
+  "label": "Says it's someone you know on a new number",
+  "re": "\\b(?:this is my|it'?s me|here'?s my|i got a|my) new (?:number|phone)\\b|\\bnew phone\\b|\\b(?:dropped|lost|broke) my phone\\b",
+  "why": "The \"new number\" text is a common way to impersonate a family member or friend.",
+  "fix": "Call the person on the number you already have before doing anything."
+ },
+ {
+  "cat": "moneyask",
+  "w": 1,
+  "label": "Asks you to send or lend money",
+  "re": "\\b(?:send|lend|transfer|wire) (?:me )?\\$\\d|\\bhelp me pay\\b|\\bcan you (?:send|pay|lend|cover)\\b[^.?]{0,25}(?:\\$\\d|money|cash|bill|rent)",
+  "why": "A money request combined with a new number, urgency, or secrecy is a strong sign of impersonation.",
+  "fix": "Confirm with the person by calling a number you already trust."
+ },
+ {
+  "cat": "wrongnumber",
+  "w": 1,
+  "label": "\"Wrong number\" opener that keeps the chat going",
+  "re": "\\bwrong number\\b|\\b(?:is this|are you) [a-z]+\\?[\\s\\S]{0,140}\\b(?:nice to meet|where are you from|my assistant|reservation|gave me (?:this|your) number)\\b",
+  "why": "Friendly \"wrong number\" texts often lead to romance or investment scams over weeks.",
+  "fix": "Don't reply. Block the number."
+ },
+ {
+  "cat": "joblure",
+  "w": 1,
+  "label": "Easy-money job pitch",
+  "re": "\\$\\d[\\d,]*(?:\\s*-\\s*\\$?\\d[\\d,]*)?\\s*(?:/|per|a)\\s*day\\b|\\$\\d[\\d,]*\\s+daily\\b|\\bmystery shopper\\b|\\b(?:like|liking|rate|rating) (?:youtube )?(?:videos|products|reviews)\\b|\\bno experience (?:needed|required|necessary)?\\b",
+  "why": "High pay for simple tasks is the hook for task scams, fake-check jobs, and money-mule recruiting.",
+  "fix": "Find the job through your college's career office or Handshake, not from an unsolicited message."
+ },
+ {
+  "cat": "upfront",
+  "w": 2,
+  "label": "Wants payment before you get anything",
+  "re": "\\b(?:zelle|cash ?app|venmo|payment|deposit|pay)\\b[^.]{0,20}\\b(?:first|upfront|up front|in advance|before)\\b|\\bship (?:after|once)\\b|\\bsend (?:the )?(?:deposit|first month)\\b",
+  "why": "Paying first for an item, apartment, or job is how marketplace and rental scams take money.",
+  "fix": "Meet in person, see the item or apartment, and use payment methods with buyer protection."
+ },
+ {
+  "cat": "prizefee",
+  "w": 2,
+  "label": "Prize or grant that needs a small payment",
+  "re": "\\b(?:just |only )?pay\\s*\\$?\\d[\\d.]*\\s*(?:for )?(?:shipping|handling|fee)\\b|\\b(?:shipping|handling|processing|release) fee\\b[^.]{0,20}\\b(?:to (?:receive|claim|get))\\b",
+  "why": "Real prizes don't make you pay to receive them.",
+  "fix": "Don't pay. Delete the message."
+ },
+ {
+  "cat": "investment",
+  "w": 2,
+  "label": "Investment or crypto pitch with promised returns",
+  "re": "\\bdoubled? (?:my|your) money\\b|\\bguaranteed (?:returns?|profits?|income)\\b|\\binvest\\w* \\$\\d|\\b(?:trading|crypto|investment) (?:group|mentor|opportunity|program)\\b|\\bmy mentor\\b",
+  "why": "Promised returns and \"mentors\" are the core of crypto and investment scams.",
+  "fix": "Don't send money. Talk to someone you trust first."
+ },
+ {
+  "cat": "pressure2",
+  "w": 1,
+  "label": "Strong pressure or deadline",
+  "re": "\\b(?:final warning|limited time|(?<!nothing )urgent(?:ly)?|today only|right away|act fast|in default|to avoid (?:a |an |additional )?(?:fine|penalt\\w*|late fee|suspension|charges?)|additional penalt\\w*)\\b",
+  "why": "Pressure is used to stop you from checking.",
+  "fix": "Slow down and verify through an official channel."
+ },
+ {
+  "cat": "linkaction",
+  "w": 1,
+  "label": "Pushes you to act through a link",
+  "re": "\\b(?:click (?:here|the link|below)|tap (?:here|the link)|(?:confirm|update|verify|secure|unlock|claim|pay)\\b[^.]{0,40}\\b(?:here|now|below|through this link|at https?://|at www\\.))\\b",
+  "why": "Messages that push you to a link to fix, pay, or claim something are how most phishing works.",
+  "fix": "Go to the official site or app yourself."
+ },
+ {
+  "cat": "sensitive2",
+  "w": 3,
+  "label": "Asks for banking or card details",
+  "re": "\\b(?:bank|banking|card|account) (?:details|information|info)\\b|\\b(?:photo|picture|copy) of your (?:student )?(?:id|license|passport)\\b|\\b(?:fsa id|online banking) (?:and|or)? ?password\\b",
+  "why": "Requests for bank or card details by message are a classic theft step.",
+  "fix": "Never send these by text or email."
+ },
+ {
+  "cat": "feeamount",
+  "w": 2,
+  "label": "Charges a fee to get a grant, job, or prize",
+  "re": "\\$\\d[\\d,.]*\\s+(?:application|processing|activation|enrollment|registration|release|background check|training) fee\\b|\\bguaranteed (?:grant|scholarship|approval|job|loan)\\b|\\b(?:grant|scholarship)\\b[^.]{0,20}\\bguaranteed\\b",
+  "why": "Real grants, scholarships, and jobs don't charge you to receive them, and nobody can guarantee one.",
+  "fix": "Don't pay. Ask your college's financial aid or career office."
+ },
+ {
+  "cat": "credential2",
+  "w": 2,
+  "label": "Asks you to sign in with your password",
+  "re": "\\b(?:re-?register|sign ?in|log ?in)\\b[^.]{0,20}\\bwith your (?:email (?:and|&) )?password\\b",
+  "why": "Being asked to enter your password through a message is a common way to steal it.",
+  "fix": "Go to the official site yourself."
+ }
+]
